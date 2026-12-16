@@ -20,7 +20,7 @@ export interface BlogPostWithContent extends BlogPost {
 }
 
 const ZENN_USERNAME = "hashiiiii";
-const CONTENT_DIR = `${process.cwd()}/content`;
+const ARTICLES_DIR = `${process.cwd()}/articles`;
 
 /**
  * Parse markdown file and extract blog post data
@@ -36,7 +36,7 @@ function extractPost(fileContent: string, filename: string): BlogPostWithContent
     content,
     html: "",
     date: String(data.date || new Date().toISOString().split("T")[0]),
-    tags: Array.isArray(data.tags) ? data.tags : [],
+    tags: Array.isArray(data.topics) ? data.topics : [],
     readTime: String(data.readTime || "5 min"),
     published: typeof data.published === "boolean" ? data.published : true,
     source: "local",
@@ -73,7 +73,7 @@ export function validatePost(post: BlogPostWithContent): string[] {
  */
 export async function loadLocalPosts(): Promise<BlogPostWithContent[]> {
   const glob = new Bun.Glob("*.md");
-  const files = Array.from(glob.scanSync(CONTENT_DIR));
+  const files = Array.from(glob.scanSync(ARTICLES_DIR));
 
   if (files.length === 0) {
     return [];
@@ -83,7 +83,7 @@ export async function loadLocalPosts(): Promise<BlogPostWithContent[]> {
   const allErrors: string[] = [];
 
   for (const file of files) {
-    const fileContent = await Bun.file(`${CONTENT_DIR}/${file}`).text();
+    const fileContent = await Bun.file(`${ARTICLES_DIR}/${file}`).text();
     const post = extractPost(fileContent, file);
 
     const errors = validatePost(post);

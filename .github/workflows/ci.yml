@@ -18,6 +18,14 @@ jobs:
       - run: bun run lint
       - run: bun run typecheck
       - run: bun run test
+      - name: Check Zenn preview
+        run: |
+          bun run preview --no-watch &
+          preview_pid=$!
+          trap 'kill -INT "$preview_pid"' EXIT
+          curl -fs --retry 5 --retry-connrefused --retry-delay 1 \
+            http://127.0.0.1:8000/api/articles/2025-11-23-zenn-syntax-test |
+            jq -e '.article.bodyHtml | length > 0'
 
   build:
     needs: check

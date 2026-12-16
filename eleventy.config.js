@@ -2,6 +2,9 @@ export default function (eleventyConfig) {
   // トップレベルディレクトリ (src) の外にあるため
   // _site 配下にコピーされるよう別途に設定が必要
   eleventyConfig.addPassthroughCopy("public");
+  eleventyConfig.addPassthroughCopy("images");
+  // Keep existing links to article images working after the move to /images/.
+  eleventyConfig.addPassthroughCopy({ "images/blog": "public/images/blog" });
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy({
     "node_modules/zenn-content-css/lib/index.css": "css/zenn-content.css",

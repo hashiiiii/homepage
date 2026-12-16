@@ -2,10 +2,9 @@ import { describe, expect, it } from "vitest";
 import { loadLocalPosts, validatePost } from "./blog";
 
 describe("loadLocalPosts", () => {
-  it("should load markdown files from content", async () => {
+  it("should expose article topics as blog tags", async () => {
     const posts = await loadLocalPosts();
-    expect(Array.isArray(posts)).toBe(true);
-    expect(posts.length).toBeGreaterThan(0);
+    expect(posts.some((post) => post.tags.length > 0)).toBe(true);
   });
 
   it("should have required fields on each post", async () => {
