@@ -82,7 +82,7 @@ def fibonacci(n):
         return n
     return fibonacci(n-1) + fibonacci(n-2)
 
-# フィボナッチ数列の最初の10項
+# The first ten terms of the Fibonacci sequence
 for i in range(10):
     print(f"F({i}) = {fibonacci(i)}")
 ```

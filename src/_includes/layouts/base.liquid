@@ -20,9 +20,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Nunito:wght@400;600;700;800&display=swap" />
   <link rel="stylesheet" href="/css/global.css" />
   {% if post %}
-  <!-- zenn-content.css is copied from node_modules via eleventy.config.js -->
   <link rel="stylesheet" href="/css/zenn-content.css" />
   <link rel="stylesheet" href="/css/zenn-overrides.css" />
+  {% endif %}
+  {% if post.html contains 'src="https://embed.zenn.studio/' %}
   <script src="https://embed.zenn.studio/js/listen-embed-event.js"></script>
   {% endif %}
   <link rel="stylesheet" href="/css/pages.css" />

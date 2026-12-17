@@ -1,9 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["config:recommended", "customManagers:githubActionsVersions", ":maintainLockFilesWeekly"],
   "labels": ["dependencies"],
   "rangeStrategy": "bump",
-  "prConcurrentLimit": 10,
   "prHourlyLimit": 0,
   "minimumReleaseAge": "7 days",
   "osvVulnerabilityAlerts": true,
@@ -21,14 +20,24 @@
       "groupName": "development dependencies (minor/patch)"
     },
     {
-      "matchManagers": ["bun"],
-      "matchUpdateTypes": ["major"],
-      "addLabels": ["major"]
+      "matchPackageNames": ["bun", "@types/bun"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "Bun and types"
     },
     {
       "matchManagers": ["github-actions"],
-      "groupName": "github-actions",
-      "pinDigests": false
+      "matchPackageNames": ["github/gh-actions-lock"],
+      "overrideDatasource": "github-tags",
+      "versioning": "regex:^verify/v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "GitHub Actions"
+    },
+    {
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major"]
     }
   ],
   "vulnerabilityAlerts": {

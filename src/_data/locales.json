@@ -6,7 +6,8 @@
     "work": "DeNA でゲームの共通基盤を開発しています。",
     "projects": "個人では Zig で開発ツールを書いたり、Unity のライブラリを作ったりしています。",
     "research": "大学院では惑星の大気を研究していました。",
-    "demo": "デモ"
+    "demo": "デモ",
+    "footnotes": "脚注"
   },
   "en": {
     "root": "/en/",
@@ -15,6 +16,7 @@
     "work": "I build shared infrastructure for games at DeNA.",
     "projects": "In my spare time, I write developer tools in Zig and build libraries for Unity.",
     "research": "I studied planetary atmospheres in grad school.",
-    "demo": "demo"
+    "demo": "demo",
+    "footnotes": "Footnotes"
   }
 }

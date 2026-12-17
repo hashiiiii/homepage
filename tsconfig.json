@@ -5,9 +5,10 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "skipLibCheck": true,
-    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "maxNodeModuleJsDepth": 1,
     "noEmit": true,
     "types": ["bun"]
   },
-  "include": ["lib/**/*.ts", "src/_data/**/*.ts"]
+  "include": ["eleventy.config.ts", "lib/**/*.ts"]
 }

@@ -4,31 +4,41 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: 'Environment to deploy to'
+        description: Environment to deploy to
         required: true
-        default: 'preview'
+        default: preview
         type: choice
         options:
           - preview
           - production
 
+permissions:
+  contents: read
+
+concurrency: deploy-${{ inputs.environment }}
+
 jobs:
   deploy:
-    runs-on: ubuntu-latest
-    env:
-      VERCEL_ORG_ID: ${{ secrets.VERCEL_TEAM_ID }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@v7.0.1
         with:
-          bun-version: '1.4.5'
-      - run: bun install --frozen-lockfile
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version-file: .bun-version
+      - name: Install Vercel CLI
+        env:
+          # renovate: datasource=npm depName=vercel
+          VERCEL_VERSION: '68.9.0'
+        run: npm install --global "vercel@$VERCEL_VERSION"
       - name: Deploy to Vercel
         env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          TARGET: ${{ inputs.environment }}
         run: |
-          PROD_FLAG=${{ github.event.inputs.environment == 'production' && '--prod' || '' }}
-          bunx --bun -y vercel pull --yes --environment=${{ github.event.inputs.environment }} --token="$VERCEL_TOKEN"
-          bunx --bun -y vercel build $PROD_FLAG --token="$VERCEL_TOKEN"
-          bunx --bun -y vercel deploy --prebuilt $PROD_FLAG --token="$VERCEL_TOKEN"
+          vercel pull --yes --environment="$TARGET" --token="$VERCEL_TOKEN"
+          vercel build --environment="$TARGET" --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --environment="$TARGET" --token="$VERCEL_TOKEN"

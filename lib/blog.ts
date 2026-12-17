@@ -1,6 +1,5 @@
 import { basename } from "node:path";
 import matter from "gray-matter";
-import Parser from "rss-parser";
 import markdownToHtml from "zenn-markdown-html";
 
 interface Article {
@@ -19,8 +18,7 @@ interface LocalPost extends Omit<Article, "content"> {
   originalUrl?: string;
 }
 
-const ZENN_USERNAME = "hashiiiii";
-const ARTICLES_DIR = `${process.cwd()}/articles`;
+const ZENN_URL = "https://zenn.dev/hashiiiii";
 
 async function readArticle(path: string, id: string, lang: Article["lang"]): Promise<Article | undefined> {
   const { content, data } = matter(await Bun.file(path).text());
@@ -37,39 +35,18 @@ async function readArticle(path: string, id: string, lang: Article["lang"]): Pro
   };
 }
 
-export function validatePost(post: Article): string[] {
-  const errors: string[] = [];
-
-  if (!post.title) errors.push(`[${post.id}] title is required`);
-  if (!post.date) errors.push(`[${post.id}] date is required`);
-
-  if (post.date) {
-    const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
-    if (!dateRegex.test(post.date)) {
-      errors.push(`[${post.id}] date must be in YYYY-MM-DD format`);
-    }
-  }
-
-  if (!post.content.trim()) errors.push(`[${post.id}] content is required`);
-
-  return errors;
-}
-
 async function renderPost(post: Article, hasTranslation: boolean, originalUrl?: string): Promise<LocalPost> {
-  const errors = validatePost(post);
-  if (errors.length) throw new Error(`${post.lang}: ${errors.join(", ")}`);
-
   const { content, ...metadata } = post;
-  let html = await markdownToHtml(content, { embedOrigin: "https://embed.zenn.studio" });
-  if (post.lang === "en") {
-    // Zenn inserts a Japanese heading even when the Markdown is in English.
-    html = html.replace('<span class="footnotes-title">脚注</span>', '<span class="footnotes-title">Footnotes</span>');
-  }
+  const source = `${post.lang}: [${post.id}]`;
+  if (!post.title.trim()) throw new Error(`${source} title is required`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) throw new Error(`${source} date must be in YYYY-MM-DD format`);
+  if (!content.trim()) throw new Error(`${source} content is required`);
+
+  const html = await markdownToHtml(content, { embedOrigin: "https://embed.zenn.studio" });
   return { ...metadata, html, hasTranslation, originalUrl };
 }
 
-/** Only generate a local translation when the Japanese original is published. */
-export async function loadLocalPosts(directory = ARTICLES_DIR): Promise<LocalPost[]> {
+export async function loadLocalPosts(directory = "articles"): Promise<LocalPost[]> {
   const posts: LocalPost[] = [];
   for (const filename of new Bun.Glob("*.md").scanSync(directory)) {
     const id = basename(filename, ".md");
@@ -91,20 +68,30 @@ export async function loadLocalPosts(directory = ARTICLES_DIR): Promise<LocalPos
     const post = await readArticle(`${directory}/${filename}`, `zenn-${slug}`, "en");
     if (!post) continue;
 
-    posts.push(await renderPost(post, true, `https://zenn.dev/${ZENN_USERNAME}/articles/${slug}`));
+    posts.push(await renderPost(post, true, `${ZENN_URL}/articles/${slug}`));
   }
   return posts;
 }
 
-export function zennItemsToPosts(items: Parser.Item[]) {
-  return items.flatMap((item) => {
-    const url = URL.parse(item.link || "");
+export function parseZennFeed(xml: string) {
+  const { rss } = Bun.XML.parse(xml);
+  if (typeof rss !== "object") return [];
+  const { channel } = rss;
+  if (typeof channel !== "object" || Array.isArray(channel)) return [];
+
+  // Bun.XML returns a single element rather than an array for a one-item feed.
+  const items = channel.item ?? [];
+  return (Array.isArray(items) ? items : [items]).flatMap((item) => {
+    if (typeof item !== "object" || typeof item.link !== "string") return [];
+    const url = URL.parse(item.link);
     if (!url || (url.protocol !== "https:" && url.protocol !== "http:")) return [];
 
+    const date = new Date(typeof item.pubDate === "string" ? item.pubDate : Date.now());
+    if (Number.isNaN(date.getTime())) return [];
     return {
       lang: "ja" as const,
-      title: item.title || "Untitled",
-      date: new Date(item.pubDate || Date.now()).toISOString().split("T")[0],
+      title: typeof item.title === "string" && item.title ? item.title : "Untitled",
+      date: date.toISOString().split("T")[0],
       externalUrl: url.href,
     };
   });
@@ -112,12 +99,11 @@ export function zennItemsToPosts(items: Parser.Item[]) {
 
 export async function fetchZennPosts() {
   try {
-    const parser = new Parser();
-    const feed = await parser.parseURL(`https://zenn.dev/${ZENN_USERNAME}/feed`);
-
-    return zennItemsToPosts(feed.items);
+    const response = await fetch(`${ZENN_URL}/feed`, { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return parseZennFeed(await response.text());
   } catch (error) {
-    console.error("Failed to fetch Zenn posts:", error);
+    console.warn("Failed to fetch Zenn posts:", error);
     return [];
   }
 }

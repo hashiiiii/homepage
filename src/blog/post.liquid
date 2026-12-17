@@ -22,5 +22,6 @@ eleventyComputed:
       {% endif %}
     </div>
   </header>
-  <div class="znc">{{ post.html }}</div>
+  {% capture footnotesTitle %}<span class="footnotes-title">{{ locales[lang].footnotes | escape }}</span>{% endcapture %}
+  <div class="znc">{{ post.html | replace_first: '<span class="footnotes-title">脚注</span>', footnotesTitle }}</div>
 </article>

@@ -1,3 +1,0 @@
-echo "Running pre-commit checks with Biome..."
-bun run format
-echo "All checks passed!"

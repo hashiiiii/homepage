@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "files": {
-    "includes": ["lib/**/*.ts", "src/_data/**/*.ts"]
+    "includes": ["eleventy.config.ts", "lib/**/*.ts"]
   },
   "vcs": {
     "enabled": true,

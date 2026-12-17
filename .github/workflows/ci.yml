@@ -6,34 +6,34 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
+      - uses: actions/checkout@v7.0.1
         with:
-          bun-version: '1.4.5'
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
+      - uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version-file: .bun-version
       - run: bun install --frozen-lockfile
       - run: bun run lint
       - run: bun run typecheck
-      - run: bun run test
+      - run: bun test
+      - run: bun run build
       - name: Check Zenn preview
         run: |
           bun run preview --no-watch &
           preview_pid=$!
           trap 'kill -INT "$preview_pid"' EXIT
-          curl -fs --retry 5 --retry-connrefused --retry-delay 1 \
+          curl -fsS --retry 5 --retry-connrefused --retry-delay 1 \
             http://127.0.0.1:8000/api/articles/2025-11-23-zenn-syntax-test |
             jq -e '.article.bodyHtml | length > 0'
-
-  build:
-    needs: check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: '1.4.5'
-      - run: bun install --frozen-lockfile
-      - run: bun run build

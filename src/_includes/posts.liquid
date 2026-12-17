@@ -1,4 +1,4 @@
-{% assign localizedPosts = posts | where: "lang", lang %}
+{% assign localizedPosts = blog.localPosts | concat: blog.zennPosts | where: "lang", lang | sort: "date" | reverse %}
 <ul class="posts">
   {% for post in localizedPosts %}
     {% assign href = post.externalUrl %}

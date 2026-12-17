@@ -127,7 +127,7 @@ sequenceDiagram
 - `コード` も問題なし
 
 ```javascript
-// コードブロックも動作します
+// Code blocks also work inside <details>.
 function example() {
   console.log('詳細が表示されました！');
 }

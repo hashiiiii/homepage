@@ -5,7 +5,6 @@ body {
   overflow-wrap: anywhere;
 }
 
-/* Header */
 .site-header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -47,7 +46,6 @@ body {
   text-decoration: none;
 }
 
-/* Home */
 .home {
   max-width: none;
   /* Keep 72rem for content until the gutters reach 12rem. */
@@ -110,7 +108,6 @@ body {
   text-wrap: balance;
 }
 
-/* Blog list */
 .posts {
   list-style: none;
   text-wrap: pretty;
@@ -192,7 +189,6 @@ body {
   }
 }
 
-/* Article and resume */
 .post-detail header h1,
 .resume h1 {
   font-size: 1.75rem;
