@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import { load } from "cheerio";
+import matter from "gray-matter";
 import { Liquid } from "liquidjs";
 import Parser from "rss-parser";
 import { describe, expect, it } from "vitest";
@@ -20,8 +22,8 @@ describe("blog list", () => {
     const posts = zennItemsToPosts(feed.items);
     const $ = load(await engine.renderFile("posts.liquid", { posts, lang: "ja" }));
 
-    expect($(".posts a").text()).toBe('<img src=x onerror="alert(1)"> & news');
-    expect($(".posts a").children()).toHaveLength(0);
+    expect($(".posts a").text().trim()).toBe('<img src=x onerror="alert(1)"> & news');
+    expect($(".posts a").children(":not(svg)")).toHaveLength(0);
     expect($("[onmouseover], [onerror], img, [data-tags], button")).toHaveLength(0);
     expect($(".posts a").attr("href")).toBe("https://zenn.dev/hashiiiii/articles/example?x=1&y=2");
   });
@@ -29,26 +31,31 @@ describe("blog list", () => {
   it.each([
     ["ja", "/", "記事", "外部記事", "https://zenn.dev/hashiiiii/articles/example"],
     ["en", "/en/", "Article", "Translated article", "/en/blog/zenn-example/"],
-  ])("shows a single %s link per article and keeps the Zenn label", async (lang, root, title, zennTitle, href) => {
-    const originalUrl = "https://zenn.dev/hashiiiii/articles/example";
-    const posts = [
-      { id: "example", lang: "ja", title: "記事" },
-      { id: "example", lang: "en", title: "Article" },
-      ...zennItemsToPosts([{ title: "外部記事", link: originalUrl }]),
-      { id: "zenn-example", lang: "en", title: "Translated article", originalUrl },
-    ];
-    const $ = load(await engine.renderFile("posts.liquid", { posts, lang, root }));
-    const links = $(".posts a");
-    expect(links).toHaveLength(2);
-    expect(links.first().text()).toBe(title);
-    expect(links.first().attr("href")).toBe(`${root}blog/example/`);
-    expect(links.last().text()).toBe(zennTitle);
-    expect(links.last().attr("href")).toBe(href);
-    expect(links.last().attr("hreflang")).toBe(lang);
-    expect($(".posts small").text()).toBe("(Zenn)");
-  });
+  ])(
+    "shows a single %s link per article and marks only Zenn posts with an icon",
+    async (lang, root, title, zennTitle, href) => {
+      const originalUrl = "https://zenn.dev/hashiiiii/articles/example";
+      const posts = [
+        { id: "example", lang: "ja", title: "記事" },
+        { id: "example", lang: "en", title: "Article" },
+        ...zennItemsToPosts([{ title: "外部記事", link: originalUrl }]),
+        { id: "zenn-example", lang: "en", title: "Translated article", originalUrl },
+      ];
+      const $ = load(await engine.renderFile("posts.liquid", { posts, lang, root }));
+      const links = $(".posts a");
+      expect(links).toHaveLength(2);
+      expect(links.first().text()).toBe(title);
+      expect(links.first().attr("href")).toBe(`${root}blog/example/`);
+      expect(links.first().find("svg")).toHaveLength(0);
+      expect(links.last().text().trim()).toBe(zennTitle);
+      expect(links.last().attr("href")).toBe(href);
+      expect(links.last().attr("hreflang")).toBe(lang);
+      expect(links.last().find('svg[role="img"][aria-label="Zenn"]')).toHaveLength(1);
+      expect($(".posts").text()).not.toContain("(Zenn)");
+    },
+  );
 
-  it("never falls back to a Japanese feed title on the English index", async () => {
+  it("never falls back to a Japanese feed title on the English homepage", async () => {
     const posts = zennItemsToPosts([{ title: "未翻訳", link: "https://zenn.dev/hashiiiii/articles/new" }]);
     const $ = load(await engine.renderFile("posts.liquid", { posts, lang: "en", root: "/en/" }));
     expect($(".posts li")).toHaveLength(0);
@@ -71,5 +78,25 @@ describe("blog list", () => {
       "https://zenn.dev/article",
       "http://example.com/article",
     ]);
+  });
+});
+
+describe("article header", () => {
+  const { content } = matter(readFileSync("src/blog/post.liquid", "utf8"));
+
+  it("links the Zenn icon to the Japanese original on translated Zenn posts", async () => {
+    const originalUrl = "https://zenn.dev/hashiiiii/articles/example";
+    const $ = load(await engine.parseAndRender(content, { post: { originalUrl } }));
+    const link = $(".meta a");
+    expect(link.attr("href")).toBe(originalUrl);
+    expect(link.attr("hreflang")).toBe("ja");
+    expect(link.attr("aria-label")).toBe("Original on Zenn");
+    expect(link.text().trim()).toBe("");
+    expect(link.find('svg[aria-hidden="true"]')).toHaveLength(1);
+  });
+
+  it("omits the source link on local posts", async () => {
+    const $ = load(await engine.parseAndRender(content, { post: {} }));
+    expect($(".meta a, .meta svg")).toHaveLength(0);
   });
 });

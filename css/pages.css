@@ -101,6 +101,8 @@ body {
 
 .products small {
   font-weight: 400;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
 }
 
 .products p {
@@ -111,14 +113,15 @@ body {
 /* Blog list */
 .posts {
   list-style: none;
-  font-size: 0.9375rem;
-  line-height: 1.6;
+  text-wrap: pretty;
+  line-break: strict;
 }
 
 .posts li {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 0.9rem;
+  justify-items: start;
   align-items: baseline;
 }
 
@@ -126,20 +129,13 @@ body {
   margin-top: 0.36rem;
 }
 
-.posts span {
-  text-wrap: pretty;
-  line-break: strict;
+.zenn-icon {
+  vertical-align: -0.125em;
 }
 
 .posts time,
 .period {
   font: 0.8125rem/1.5 var(--font-mono);
-  color: var(--color-text-secondary);
-  white-space: nowrap;
-}
-
-.posts small,
-.products small {
   color: var(--color-text-secondary);
   white-space: nowrap;
 }
@@ -169,7 +165,7 @@ body {
     row-gap: 1.5rem;
   }
 
-  .posts span {
+  .posts {
     text-wrap: balance;
   }
 }
@@ -197,7 +193,6 @@ body {
 }
 
 /* Article and resume */
-main > h1,
 .post-detail header h1,
 .resume h1 {
   font-size: 1.75rem;
@@ -220,6 +215,14 @@ main > h1,
 .post-detail .meta {
   font: 0.875rem/1.5 var(--font-mono);
   color: var(--color-text-secondary);
+}
+
+.post-detail .meta a {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  vertical-align: middle;
 }
 
 .resume section + section {

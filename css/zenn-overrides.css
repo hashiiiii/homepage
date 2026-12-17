@@ -118,21 +118,6 @@
   border-left: 4px solid;
 }
 
-.znc .msg.msg-info {
-  background-color: rgba(107, 184, 115, 0.1);
-  border-left-color: var(--color-accent);
-}
-
-.znc .msg.msg-alert {
-  background-color: rgba(247, 118, 142, 0.1);
-  border-left-color: #f7768e;
-}
-
-.znc .msg.msg-warn {
-  background-color: rgba(224, 175, 104, 0.1);
-  border-left-color: #e0af68;
-}
-
 .znc details {
   margin: 1.5rem 0;
   padding: 1rem;

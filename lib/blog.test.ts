@@ -10,7 +10,8 @@ describe("loadLocalPosts", () => {
     try {
       await mkdir(join(directory, "en"));
       const original = "---\ntitle: 記事\ndate: '2026-01-01'\nreadTime: 3 min\npublished: true\n---\n本文";
-      const translation = "---\ntitle: Article\nexcerpt: Summary\n---\n**Text**[^1]\n\n[^1]: Note";
+      const translation =
+        "---\ntitle: Article\nexcerpt: Summary\ndate: '2026-01-02'\nreadTime: 9 min\n---\n**Text**[^1]\n\n[^1]: Note";
       await Bun.write(join(directory, "post.md"), original);
       await Bun.write(join(directory, "en/post.md"), translation);
       const posts = await loadLocalPosts(directory);
@@ -75,20 +76,13 @@ describe("loadLocalPosts", () => {
     }
   });
 
-  it("should expose article topics as blog tags", async () => {
-    const posts = await loadLocalPosts();
-    expect(posts.some((post) => post.tags.length > 0)).toBe(true);
-  });
-
   it("should have required fields on each post", async () => {
     const posts = await loadLocalPosts();
     for (const post of posts) {
       expect(post.id).toBeTruthy();
       expect(post.title).toBeTruthy();
       expect(post.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(Array.isArray(post.tags)).toBe(true);
       expect(post.html).toBeTruthy();
-      expect(post.source).toBe("local");
     }
   });
 
@@ -102,12 +96,8 @@ describe("loadLocalPosts", () => {
       title: "Draft",
       excerpt: "",
       content: "\n",
-      html: "",
       date: "2026-06-21",
-      tags: [],
       readTime: "5 min",
-      published: false,
-      source: "local",
     });
     expect(errors).toContain("[draft] content is required");
   });

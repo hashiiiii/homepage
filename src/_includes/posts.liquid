@@ -1,17 +1,18 @@
+{% assign localizedPosts = posts | where: "lang", lang %}
 <ul class="posts">
-  {% for post in posts %}
-    {% if post.lang == lang %}
+  {% for post in localizedPosts %}
+    {% assign href = post.externalUrl %}
+    {% unless href %}
+      {% assign href = root | append: "blog/" | append: post.id | append: "/" %}
+    {% endunless %}
     <li>
       <time datetime="{{ post.date }}">{{ post.date }}</time>
-      <span>
-        {%- if post.externalUrl -%}
-          <a hreflang="{{ lang }}" href="{{ post.externalUrl | escape }}">{{ post.title | escape }}</a>
-        {%- else -%}
-          <a hreflang="{{ lang }}" href="{{ root }}blog/{{ post.id | escape }}/">{{ post.title | escape }}</a>
+      <a hreflang="{{ lang }}" href="{{ href | escape }}">
+        {{- post.title | escape -}}
+        {%- if post.externalUrl or post.originalUrl -%}
+          &nbsp;{% render "zenn-icon.liquid", size: 14, label: "Zenn" %}
         {%- endif -%}
-        {%- if post.externalUrl or post.originalUrl -%}&nbsp;<small>(Zenn)</small>{%- endif -%}
-      </span>
+      </a>
     </li>
-    {% endif %}
   {% endfor %}
 </ul>

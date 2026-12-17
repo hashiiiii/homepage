@@ -5,7 +5,6 @@ pagination:
   alias: post
 permalink: "{{ locales[post.lang].root }}blog/{{ post.id }}/"
 layout: layouts/base.liquid
-zennCss: true
 eleventyComputed:
   lang: "{{ post.lang }}"
   title: "{{ post.title }}"
@@ -17,7 +16,9 @@ eleventyComputed:
     <div class="meta">
       <time datetime="{{ post.date }}">{{ post.date }}</time> &middot; {{ post.readTime | escape }}
       {% if post.originalUrl %}
-        &middot; <a hreflang="ja" href="{{ post.originalUrl | escape }}">Original on Zenn</a>
+        &middot; <a hreflang="ja" href="{{ post.originalUrl | escape }}" aria-label="Original on Zenn" title="Original on Zenn">
+          {% render "zenn-icon.liquid", size: 16 %}
+        </a>
       {% endif %}
     </div>
   </header>

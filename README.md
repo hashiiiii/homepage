@@ -30,12 +30,11 @@ bun run dev
 | Japanese | English | Description |
 | --- | --- | --- |
 | `/` | `/en/` | Profile, links, products, and blog posts |
-| `/blog/` | `/en/blog/` | Blog index |
 | `/blog/[slug]/` | `/en/blog/[slug]/` | Local blog post |
 | Zenn original | `/en/blog/zenn-[slug]/` | English translation of a Zenn article |
 | `/resume/` | `/en/resume/` | Resume |
 
-The header switches between corresponding pages. The homepage and blog index share the same list of articles.
+Each homepage lists articles in its Blog section (`/#blog` or `/en/#blog`). The header switches between corresponding pages when a translation is available.
 
 ### Blog posts
 
@@ -66,7 +65,7 @@ excerpt: 'English description'
 ---
 ```
 
-The translation inherits the date, topics, and reading time from the Japanese original. Set `published: false` in a translation to keep only the original online. Unpublished or missing originals never produce English pages. Use `bun run dev` to preview the bilingual site.
+The translation inherits the date and reading time from the Japanese original. Set `published: false` in a translation to keep only the original online. Unpublished or missing originals never produce English pages. Use `bun run dev` to preview the bilingual site.
 
 Store article images in `images/blog/` and reference them as `![Example](/images/blog/example.png)`. Eleventy also serves the old `/public/images/blog/` URLs for existing links.
 
@@ -74,9 +73,9 @@ Posts use [zenn-markdown-html](https://github.com/zenn-dev/zenn-editor) for Zenn
 
 ### Zenn posts
 
-The Japanese pages list [Zenn](https://zenn.dev/hashiiiii) originals from RSS. The English pages list only complete, locally stored translations, so untranslated feed titles never appear there. English pages remain available if the feed is offline or an article ages out.
+The Japanese homepage lists [Zenn](https://zenn.dev/hashiiiii) originals from RSS. The English homepage lists only complete, locally stored translations, so untranslated feed titles never appear there. English pages remain available if the feed is offline or an article ages out.
 
-For `https://zenn.dev/hashiiiii/articles/<slug>`, save the English Markdown in `articles/en/zenn/<slug>.md`. Include `title`, `excerpt`, the original `date` (quoted `YYYY-MM-DD`), and `readTime` in the front matter. Use `published: false` for drafts. Store images in `images/zenn/<slug>/` and use root-relative URLs. Both the language switcher and the source link on `/en/blog/zenn-<slug>/` point to the Japanese original.
+For `https://zenn.dev/hashiiiii/articles/<slug>`, save the English Markdown in `articles/en/zenn/<slug>.md`. Include `title`, `excerpt`, the original `date` (quoted `YYYY-MM-DD`), and `readTime` in the front matter. Use `published: false` for drafts. Store images in `images/zenn/<slug>/` and use root-relative URLs. Both the language switcher and the Zenn icon on `/en/blog/zenn-<slug>/` point to the Japanese original.
 
 Preserve standalone URLs as separate paragraphs when translating. Zenn renders them as link cards or code embeds, whereas `[label](url)` creates a plain inline link.
 
@@ -92,7 +91,7 @@ Preserve standalone URLs as separate paragraphs when translating. Zenn renders t
 | `src/_data/locales.json`, `src/_data/products.json` | Language settings, profile, and products |
 | `src/_data/resume/` | Japanese and English resume data |
 | `css/` | Site styles |
-| `public/` | Images and favicons |
+| `public/` | Profile image and favicon |
 | `_site/` | Generated site |
 
 ## Automation
