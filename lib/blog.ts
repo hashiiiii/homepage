@@ -1,8 +1,10 @@
+import { basename } from "node:path";
 import matter from "gray-matter";
 import Parser from "rss-parser";
 import markdownToHtml from "zenn-markdown-html";
 
 export interface BlogPost {
+  lang: "ja" | "en";
   id: string;
   title: string;
   excerpt: string;
@@ -19,18 +21,23 @@ export interface BlogPostWithContent extends BlogPost {
   html: string;
 }
 
+export interface LocalPost extends BlogPostWithContent {
+  hasTranslation: boolean;
+  originalUrl?: string;
+}
+
 const ZENN_USERNAME = "hashiiiii";
 const ARTICLES_DIR = `${process.cwd()}/articles`;
 
 /**
  * Parse markdown file and extract blog post data
  */
-function extractPost(fileContent: string, filename: string): BlogPostWithContent {
+function extractPost(fileContent: string, id: string, lang: BlogPost["lang"]): BlogPostWithContent {
   const { content, data } = matter(fileContent);
-  const id = filename.replace(/\.md$/, "");
 
   return {
     id,
+    lang,
     title: String(data.title || ""),
     excerpt: String(data.excerpt || ""),
     content,
@@ -68,41 +75,61 @@ export function validatePost(post: BlogPostWithContent): string[] {
   return errors;
 }
 
-/**
- * Load and process all local markdown blog posts
- */
-export async function loadLocalPosts(): Promise<BlogPostWithContent[]> {
-  const glob = new Bun.Glob("*.md");
-  const files = Array.from(glob.scanSync(ARTICLES_DIR));
+/** Only the Japanese original controls the slug, publication date and metadata. */
+async function loadTranslation(directory: string, filename: string, original: BlogPostWithContent) {
+  const file = Bun.file(`${directory}/en/${filename}`);
+  if (!(await file.exists())) return;
 
-  if (files.length === 0) {
-    return [];
+  const { content, data } = matter(await file.text());
+  if (data.published === false) return;
+
+  return {
+    ...original,
+    lang: "en" as const,
+    title: String(data.title || ""),
+    excerpt: String(data.excerpt || ""),
+    content,
+  };
+}
+
+async function renderPost(post: LocalPost): Promise<LocalPost> {
+  const errors = validatePost(post);
+  if (errors.length) throw new Error(`${post.lang}: ${errors.join(", ")}`);
+
+  let html = await markdownToHtml(post.content, { embedOrigin: "https://embed.zenn.studio" });
+  if (post.lang === "en") {
+    // Zenn inserts a Japanese heading even when the Markdown is in English.
+    html = html.replace('<span class="footnotes-title">脚注</span>', '<span class="footnotes-title">Footnotes</span>');
+  }
+  return { ...post, html };
+}
+
+/** Only generate a local translation when the Japanese original is published. */
+export async function loadLocalPosts(directory = ARTICLES_DIR): Promise<LocalPost[]> {
+  const posts: LocalPost[] = [];
+  for (const filename of new Bun.Glob("*.md").scanSync(directory)) {
+    const original = extractPost(await Bun.file(`${directory}/${filename}`).text(), basename(filename, ".md"), "ja");
+    if (!original.published) continue;
+
+    const translation = await loadTranslation(directory, filename, original);
+    posts.push(await renderPost({ ...original, hasTranslation: Boolean(translation) }));
+    if (translation) posts.push(await renderPost({ ...translation, hasTranslation: true }));
   }
 
-  const posts: BlogPostWithContent[] = [];
-  const allErrors: string[] = [];
+  // Zenn originals live off-site. Keep the English pages independent of the rolling RSS feed.
+  for (const filename of new Bun.Glob("en/zenn/*.md").scanSync(directory)) {
+    const slug = basename(filename, ".md");
+    const post = extractPost(await Bun.file(`${directory}/${filename}`).text(), `zenn-${slug}`, "en");
+    if (!post.published) continue;
 
-  for (const file of files) {
-    const fileContent = await Bun.file(`${ARTICLES_DIR}/${file}`).text();
-    const post = extractPost(fileContent, file);
-
-    const errors = validatePost(post);
-    if (errors.length > 0) {
-      allErrors.push(...errors);
-      continue;
-    }
-
-    post.html = await markdownToHtml(post.content, {
-      embedOrigin: "https://embed.zenn.studio",
-    });
-
-    posts.push(post);
+    posts.push(
+      await renderPost({
+        ...post,
+        hasTranslation: true,
+        originalUrl: `https://zenn.dev/${ZENN_USERNAME}/articles/${slug}`,
+      }),
+    );
   }
-
-  if (allErrors.length > 0) {
-    console.error("Blog validation errors:", allErrors);
-  }
-
   return posts;
 }
 
@@ -126,6 +153,7 @@ export function zennItemsToPosts(items: Parser.Item[]): BlogPost[] {
       readTime: "zenn",
       published: true,
       source: "zenn" as const,
+      lang: "ja" as const,
       externalUrl: url.href,
     };
   });
@@ -144,15 +172,4 @@ export async function fetchZennPosts(): Promise<BlogPost[]> {
     console.error("Failed to fetch Zenn posts:", error);
     return [];
   }
-}
-
-/**
- * Get all published posts (local + Zenn), sorted by date descending
- */
-export async function getAllPosts(): Promise<BlogPost[]> {
-  const localPosts = (await loadLocalPosts()).filter((p) => p.published !== false);
-  const zennPosts = await fetchZennPosts();
-
-  const all = [...localPosts, ...zennPosts];
-  return all.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }

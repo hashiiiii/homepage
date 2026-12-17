@@ -3,28 +3,23 @@ pagination:
   data: blog.localPosts
   size: 1
   alias: post
-permalink: /blog/{{ post.id }}/
+permalink: "{{ locales[post.lang].root }}blog/{{ post.id }}/"
 layout: layouts/base.liquid
-title: "{{ post.title }}"
 zennCss: true
 eleventyComputed:
+  lang: "{{ post.lang }}"
   title: "{{ post.title }}"
 ---
 <article class="post-detail">
-  <a href="/blog" class="back-link">&larr; Blog</a>
+  <a href="{{ locales[lang].root }}#blog" class="back-link" lang="en">&larr; Blog</a>
   <header>
     <h1>{{ post.title | escape }}</h1>
     <div class="meta">
-      <span>{{ post.date | formatDate }}  &middot;  {{ post.readTime | escape }}</span>
+      <time datetime="{{ post.date }}">{{ post.date }}</time> &middot; {{ post.readTime | escape }}
+      {% if post.originalUrl %}
+        &middot; <a hreflang="ja" href="{{ post.originalUrl | escape }}">Original on Zenn</a>
+      {% endif %}
     </div>
-    {% if post.tags.size > 0 %}
-    <div class="tags">
-      {% for tag in post.tags %}
-      <a href="/blog?tag={{ tag | url_encode | escape }}" class="tag">{{ tag | escape }}</a>
-      {% endfor %}
-    </div>
-    {% endif %}
-    <div class="header-divider"></div>
   </header>
   <div class="znc">{{ post.html }}</div>
 </article>

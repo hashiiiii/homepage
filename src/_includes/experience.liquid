@@ -1,0 +1,12 @@
+{% for entry in entries %}
+<div class="timeline-entry">
+  {% if entry.period %}<span class="period">{{ entry.period }}</span>{% endif %}
+  <h3>{{ entry.title }}</h3>
+  {% if entry.company %}<p>{{ entry.company }}</p>{% endif %}
+  <ul>
+    {% for item in entry.description %}
+      <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}

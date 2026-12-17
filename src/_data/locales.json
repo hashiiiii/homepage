@@ -1,0 +1,20 @@
+{
+  "ja": {
+    "root": "/",
+    "other": "en",
+    "switchLabel": "日本語に切り替える",
+    "work": "DeNA でゲームの共通基盤を開発しています。",
+    "projects": "個人では Zig で開発ツールを書いたり、Unity のライブラリを作ったりしています。",
+    "research": "大学院では惑星の大気を研究していました。",
+    "demo": "デモ"
+  },
+  "en": {
+    "root": "/en/",
+    "other": "ja",
+    "switchLabel": "Switch to English",
+    "work": "I build shared infrastructure for games at DeNA.",
+    "projects": "In my spare time, I write developer tools in Zig and build libraries for Unity.",
+    "research": "I studied planetary atmospheres in grad school.",
+    "demo": "demo"
+  }
+}

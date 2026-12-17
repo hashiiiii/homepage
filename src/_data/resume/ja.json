@@ -1,0 +1,95 @@
+{
+  "title": "経歴",
+  "experienceHeading": "職歴",
+  "freelanceHeading": "業務委託",
+  "educationHeading": "学歴",
+  "experience": [
+    {
+      "title": "ゲーム共通基盤のバックエンド開発",
+      "company": "株式会社ディー・エヌ・エー",
+      "period": "2025年1月 〜 現在",
+      "description": [
+        "Ruby on Rails と C++ を用いたモバイルゲーム共通基盤の開発・運用",
+        "API 開発、データベース設計、既存コンポーネントの移行",
+        "C++ SDK の通信プロトコルの更新とミドルウェア開発"
+      ]
+    },
+    {
+      "title": "新規モバイルゲーム開発（リードエンジニア）",
+      "company": "株式会社ディー・エヌ・エー",
+      "period": "2024年5月 〜 2024年12月",
+      "description": [
+        "Unity を用いた Android・iOS 向け大規模ゲームのアーキテクチャ設計と技術選定",
+        "複数の協力会社との連携、関係者間の調整、タスクの割り振り",
+        "クリーンアーキテクチャに基づくクライアント基盤の設計とパフォーマンス改善"
+      ]
+    },
+    {
+      "title": "新規サービス開発",
+      "company": "株式会社ディー・エヌ・エー",
+      "period": "2023年9月 〜 2024年5月",
+      "description": [
+        "クリーンアーキテクチャを採用した Unity クライアントと C++ ネイティブプラグインの開発",
+        "Go と GCP のマネージドサービスを用いたサーバー開発"
+      ]
+    },
+    {
+      "title": "PC・WebGL 向けゲーム開発（リードエンジニア）",
+      "company": "株式会社ディー・エヌ・エー",
+      "period": "2022年9月 〜 2023年9月",
+      "description": [
+        "macOS・Windows・WebGL 向けクライアントの設計・開発",
+        "PlayFab と Azure Functions（C#）を用いたサーバー開発",
+        "GitHub Actions による CI/CD ワークフローと Steam 配信パイプラインの構築",
+        "GDPR 対応や Steam 開発者登録など、開発以外の業務も担当"
+      ]
+    },
+    {
+      "title": "WebGL 向けゲーム開発（リードエンジニア）",
+      "company": "株式会社ディー・エヌ・エー",
+      "period": "2022年3月 〜 2022年8月",
+      "description": ["ゲーム配信プラットフォーム fingger 向けのカジュアルゲーム開発"]
+    },
+    {
+      "title": "モバイルゲームの運用（リードエンジニア）",
+      "company": "株式会社ディー・エヌ・エー",
+      "period": "2019年4月 〜 2022年3月",
+      "description": [
+        "エンジニア10名のチームマネジメントと開発計画の策定",
+        "リアルタイム PvP、UI、アニメーションを含む Unity クライアント全般の開発",
+        "Ruby on Rails による GvG のグループ分けやチャット API などのサーバー開発",
+        "Jenkins による CI/CD パイプラインの構築と Unity のメジャーバージョンアップ"
+      ]
+    }
+  ],
+  "freelance": [
+    {
+      "title": "金融サービスの Web プラットフォーム開発",
+      "description": [
+        "複数の個人向け金融サービスを統合した Web プラットフォームの開発",
+        "Ruby on Rails によるバックエンドと管理画面の機能開発",
+        "使用技術：MySQL、Redis、Sidekiq、AWS"
+      ]
+    },
+    {
+      "title": "AI キャラクターとのチャットアプリ開発",
+      "description": [
+        "Android・iOS 向け Unity クライアントの開発",
+        "NestJS と Next.js によるサーバーと管理画面の機能開発"
+      ]
+    },
+    {
+      "title": "Web3 モバイルゲーム開発",
+      "description": [
+        "Android・iOS 向け Unity クライアントの開発",
+        "アーキテクチャ設計の支援とコードレビュー",
+        "アプリ内課金（IAP）やガチャなどの機能開発と AssetBundle のビルドパイプライン構築"
+      ]
+    }
+  ],
+  "education": {
+    "degree": "修士（理学）・惑星大気科学",
+    "university": "岡山大学大学院 自然科学研究科",
+    "period": "2017年 〜 2019年"
+  }
+}

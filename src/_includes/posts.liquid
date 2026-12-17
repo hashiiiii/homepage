@@ -1,0 +1,17 @@
+<ul class="posts">
+  {% for post in posts %}
+    {% if post.lang == lang %}
+    <li>
+      <time datetime="{{ post.date }}">{{ post.date }}</time>
+      <span>
+        {%- if post.externalUrl -%}
+          <a hreflang="{{ lang }}" href="{{ post.externalUrl | escape }}">{{ post.title | escape }}</a>
+        {%- else -%}
+          <a hreflang="{{ lang }}" href="{{ root }}blog/{{ post.id | escape }}/">{{ post.title | escape }}</a>
+        {%- endif -%}
+        {%- if post.externalUrl or post.originalUrl -%}&nbsp;<small>(Zenn)</small>{%- endif -%}
+      </span>
+    </li>
+    {% endif %}
+  {% endfor %}
+</ul>

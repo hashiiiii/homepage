@@ -29,7 +29,6 @@
   --color-border: #383633;
   --color-code-bg: #1e1d1a;
   --color-code-text: #c7d1ad;
-  --color-tag-bg: #2c2a27;
 
   /* Fonts */
   --font-sans: 'Nunito', system-ui, -apple-system, sans-serif;
@@ -44,6 +43,7 @@
 }
 
 html {
+  color-scheme: dark;
   font-family: var(--font-sans);
   color: var(--color-text);
   background: var(--color-bg);
@@ -54,11 +54,17 @@ html {
 a {
   color: var(--color-link);
   text-decoration: none;
+  text-underline-offset: 0.17em;
 }
 
 a:hover {
   color: var(--color-link-hover);
   text-decoration: underline;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-link-hover);
+  outline-offset: 3px;
 }
 
 img {

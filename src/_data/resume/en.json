@@ -1,10 +1,13 @@
 {
+  "title": "Resume",
+  "experienceHeading": "Experience",
+  "freelanceHeading": "Freelance",
+  "educationHeading": "Education",
   "experience": [
     {
       "title": "Backend platform development",
       "company": "DeNA Co., Ltd.",
       "period": "Jan 2025 - Present",
-      "current": true,
       "description": [
         "Develop and operate a shared mobile game platform using Ruby on Rails and C++",
         "Develop APIs, design databases, and migrate legacy components",
@@ -88,27 +91,5 @@
     "degree": "Master of Science (Planetary Atmospheric Science)",
     "university": "Graduate School of Natural Science and Technology, Okayama University",
     "period": "2017 - 2019"
-  },
-  "skills": [
-    {
-      "category": "Programming languages",
-      "tags": ["C#", "Ruby", "Go", "TypeScript", "Zig", "C++"]
-    },
-    {
-      "category": "Frontend",
-      "tags": ["Unity (iOS, Android, WebGL)", "11ty (Liquid)", "Expo"]
-    },
-    {
-      "category": "Backend",
-      "tags": ["Ruby on Rails", "MySQL", "PostgreSQL", "Memcached", "Redis", "Hono", "NestJS", "Go"]
-    },
-    {
-      "category": "Cloud and infrastructure",
-      "tags": ["AWS", "GCP"]
-    },
-    {
-      "category": "DevOps",
-      "tags": ["GitHub Actions"]
-    }
-  ]
+  }
 }

@@ -1,0 +1,23 @@
+[
+  {
+    "name": "PrefabLens",
+    "demo": "https://prefablens.hashiiiii.workers.dev/",
+    "ja": "UnityYAML の差分表示・マージツール。",
+    "en": "A diff and merge tool for UnityYAML assets."
+  },
+  {
+    "name": "Lantana",
+    "ja": "Git の差分を左右に並べて読む TUI。",
+    "en": "A terminal viewer for side-by-side Git diffs."
+  },
+  {
+    "name": "zig-keymap",
+    "ja": "Zig 向けのキーバインドライブラリ。",
+    "en": "A key binding library for Zig."
+  },
+  {
+    "name": "RectPop",
+    "ja": "Unity 用のフローティング UI ライブラリ。",
+    "en": "A floating UI library for Unity."
+  }
+]

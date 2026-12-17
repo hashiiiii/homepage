@@ -1,78 +1,30 @@
 ---
 layout: layouts/base.liquid
-title: Resume
+pagination:
+  data: locales
+  size: 1
+  alias: lang
+permalink: "{{ locales[lang].root }}resume/"
+eleventyComputed:
+  title: "{{ resume[lang].title }}"
 ---
+{% assign cv = resume[lang] %}
 <div class="resume">
-  <h1>Resume</h1>
-
+  <h1>{{ cv.title }}</h1>
   <section>
-    <h2>Experience</h2>
-    <div class="timeline">
-      {% for entry in resume.experience %}
-      <div class="timeline-entry">
-        <span class="period">{{ entry.period }}</span>
-        <div class="company">{{ entry.company }}</div>
-        <div class="role">{{ entry.title }}</div>
-        <div class="description-list">
-          {% for item in entry.description %}
-          <div class="desc-item">
-            <span class="desc-marker">▸</span>
-            <span>{{ item }}</span>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
+    <h2>{{ cv.experienceHeading }}</h2>
+    {% render "experience.liquid", entries: cv.experience %}
   </section>
-
-  <hr class="divider" />
-
   <section>
-    <h2>Freelance</h2>
-    <div class="timeline">
-      {% for entry in resume.freelance %}
-      <div class="timeline-entry">
-        <div class="role">{{ entry.title }}</div>
-        <div class="description-list">
-          {% for item in entry.description %}
-          <div class="desc-item">
-            <span class="desc-marker">▸</span>
-            <span>{{ item }}</span>
-          </div>
-          {% endfor %}
-        </div>
-      </div>
-      {% endfor %}
-    </div>
+    <h2>{{ cv.freelanceHeading }}</h2>
+    {% render "experience.liquid", entries: cv.freelance %}
   </section>
-
-  <hr class="divider" />
-
   <section>
-    <h2>Education</h2>
+    <h2>{{ cv.educationHeading }}</h2>
     <div class="timeline-entry">
-      <div class="company">{{ resume.education.degree }}</div>
-      <div class="role">{{ resume.education.university }}</div>
-      <span class="period">{{ resume.education.period }}</span>
-    </div>
-  </section>
-
-  <hr class="divider" />
-
-  <section>
-    <h2>Skills</h2>
-    <div class="skills-grid">
-      {% for category in resume.skills %}
-      <div class="skill-category">
-        <span class="skill-label">{{ category.category }}</span>
-        <div class="skill-tags">
-          {% for tag in category.tags %}
-          <span class="skill-tag">{{ tag }}</span>
-          {% endfor %}
-        </div>
-      </div>
-      {% endfor %}
+      <span class="period">{{ cv.education.period }}</span>
+      <h3>{{ cv.education.degree }}</h3>
+      <p>{{ cv.education.university }}</p>
     </div>
   </section>
 </div>

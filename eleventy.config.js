@@ -17,21 +17,7 @@ export default function (eleventyConfig) {
     parser: async (_, path) => (await import(path)).default(),
   });
 
-  // ユーザー定義のフィルター
-  // built-in:
-  // https://liquidjs.com/filters/overview.html
-  // https://www.11ty.dev/docs/filters/
-  //
-  // Liquid の date フィルターは記述が面倒なので自前で定義する
-  // see: https://liquidjs.com/filters/date.html
-  eleventyConfig.addFilter("formatDate", (dateStr) => {
-    const date = new Date(dateStr);
-    return date.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-  });
+  eleventyConfig.addWatchTarget("articles/");
 
   return {
     dir: {
