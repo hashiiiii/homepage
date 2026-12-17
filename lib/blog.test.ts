@@ -43,6 +43,7 @@ describe("loadLocalPosts", () => {
   it("never publishes drafts, orphaned translations or links to missing translations", async () => {
     const published = "---\ntitle: Post\npublished: true\n---\nText";
     const draft = published.replace("true", "false");
+    await write("unset.md", "---\ntitle: Missing publication flag\n---\nText");
     await write("draft.md", draft);
     await write("en/draft.md", published);
     await write("en/orphan.md", published);
@@ -76,7 +77,7 @@ describe("loadLocalPosts", () => {
     ["title is required", "---\ntitle: ' '\n---\nText"],
     ["date must be in YYYY-MM-DD format", "---\ntitle: Post\ndate: '01/02/2026'\n---\nText"],
   ])("rejects invalid articles: %s", async (message, article) => {
-    await write("post.md", article);
+    await write("post.md", article.replace("---\n", "---\npublished: true\n"));
     await expect(loadLocalPosts(directory)).rejects.toThrow(`[post] ${message}`);
   });
 });

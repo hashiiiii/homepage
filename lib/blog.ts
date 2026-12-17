@@ -18,11 +18,11 @@ interface LocalPost extends Omit<Article, "content"> {
   originalUrl?: string;
 }
 
-const ZENN_URL = "https://zenn.dev/hashiiiii";
+export const ZENN_URL = "https://zenn.dev/hashiiiii";
 
 async function readArticle(path: string, id: string, lang: Article["lang"]): Promise<Article | undefined> {
   const { content, data } = matter(await Bun.file(path).text());
-  if (data.published === false) return;
+  if (lang === "ja" ? data.published !== true : data.published === false) return;
 
   return {
     id,

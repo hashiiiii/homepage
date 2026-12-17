@@ -20,6 +20,7 @@ eleventyComputed:
           {% render "zenn-icon.liquid", size: 16 %}
         </a>
       {% endif %}
+      {% if lang == "en" %}<p>Translated from Japanese using an LLM.</p>{% endif %}
     </div>
   </header>
   {% capture footnotesTitle %}<span class="footnotes-title">{{ locales[lang].footnotes | escape }}</span>{% endcapture %}

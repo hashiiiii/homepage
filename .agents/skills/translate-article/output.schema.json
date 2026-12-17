@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "title": { "type": "string" },
+    "excerpt": { "type": "string" },
+    "content": { "type": "string" }
+  },
+  "required": ["title", "excerpt", "content"],
+  "additionalProperties": false
+}

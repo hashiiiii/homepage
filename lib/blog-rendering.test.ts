@@ -78,6 +78,15 @@ describe("article", () => {
     expect($(".znc p").first().text()).toContain("脚注");
   });
 
+  it.each([
+    ["ja", "", 0],
+    ["en", "", 1],
+    ["en", "https://zenn.dev/hashiiiii/articles/example", 1],
+  ] as const)("shows the translation notice only on English articles (%s, %s)", async (lang, originalUrl, count) => {
+    const $ = load(await engine.parseAndRender(content, { lang, locales, post: { originalUrl } }));
+    expect($(".meta p").filter((_, p) => $(p).text() === "Translated from Japanese using an LLM.")).toHaveLength(count);
+  });
+
   it("links the Zenn icon to the Japanese original on translated Zenn posts", async () => {
     const originalUrl = "https://zenn.dev/hashiiiii/articles/example";
     const $ = load(await engine.parseAndRender(content, { post: { originalUrl } }));

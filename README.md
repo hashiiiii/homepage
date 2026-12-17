@@ -11,7 +11,8 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [localhost:8080](http://localhost:8080) for Japanese or [/en/](http://localhost:8080/en/) for English. Edit templates in `src/`, styles in `css/`, and profile, product, and resume data in `src/_data/`.
+Open [localhost:8080](http://localhost:8080) for Japanese or [/en/](http://localhost:8080/en/) for English.  
+Edit templates in `src/`, styles in `css/`, and profile, product, and resume data in `src/_data/`.
 
 ## Writing posts
 
@@ -29,12 +30,15 @@ published: false
 ---
 ```
 
-Run `bun run preview` to view drafts at [localhost:8000](http://localhost:8000) with the Zenn CLI (requires Node.js 22.12+). Set `published: true` to include the post at `/blog/<slug>/`. Reference images as `/images/blog/<filename>`.
+Run `bun run preview` to view drafts at [localhost:8000](http://localhost:8000) with the Zenn CLI (requires Node.js 22.12+).  
+Reference images as `/images/blog/<filename>`.
 
-- **English translation:** Use the same filename in `articles/en/`. Provide `title`, `excerpt`, and the translated body. The date and reading time come from the published Japanese original.
-- **Zenn translation:** For `https://zenn.dev/hashiiiii/articles/<slug>`, create `articles/en/zenn/<slug>.md` with `title`, `excerpt`, `date`, and `readTime`. Put images in `images/zenn/<slug>/`. Japanese originals are listed from RSS.
+Set `published: true` and run `bun run build` locally. For missing English files only, the build uses [Codex CLI](https://developers.openai.com/codex/cli/) and the repository's [`$translate-article`](.agents/skills/translate-article/SKILL.md) skill. Sign in with `codex login` before the first translation.
 
-Set `published: false` on a translation to exclude it from the site. Check both languages with `bun run dev`.
+- Local posts: `articles/en/<slug>.md`
+- Published Zenn posts discovered via RSS: `articles/en/zenn/<slug>.md` and `images/zenn/<slug>/`
+
+Review the output with `bun run dev` and commit the generated files. To regenerate a translation, remove its English file and rebuild. Dev, tests, CI, and Vercel never run Codex. `bun test` checks that published local posts have both Japanese and English versions.
 
 ## Checks
 
