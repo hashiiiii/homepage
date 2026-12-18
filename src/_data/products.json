@@ -2,22 +2,27 @@
   {
     "name": "PrefabLens",
     "demo": "https://prefablens.hashiiiii.workers.dev/",
-    "ja": "UnityYAML の差分表示・マージツール。",
-    "en": "A diff and merge tool for UnityYAML assets."
+    "ja": "UnityYAML アセットのセマンティックな差分表示・マージツール",
+    "en": "Semantic diffs and merges for UnityYAML assets"
   },
   {
     "name": "Lantana",
-    "ja": "Git の差分を左右に並べて読む TUI。",
-    "en": "A terminal viewer for side-by-side Git diffs."
+    "ja": "ファイルツリーと左右分割表示を備えたターミナル向け Git diff viewer",
+    "en": "A terminal Git diff viewer with a file tree and side-by-side diffs"
   },
   {
     "name": "zig-keymap",
-    "ja": "Zig 向けのキーバインドライブラリ。",
-    "en": "A key binding library for Zig."
+    "ja": "外部依存のない Zig アプリケーション向けキーバインドライブラリ",
+    "en": "A zero-dependency key binding library for Zig applications"
   },
   {
     "name": "RectPop",
-    "ja": "Unity 用のフローティング UI ライブラリ。",
-    "en": "A floating UI library for Unity."
+    "ja": "ポップオーバーやツールチップなどのフローティング UI の配置を自動化する Unity ライブラリ",
+    "en": "A Unity library for positioning popovers, tooltips, and other floating UI elements"
+  },
+  {
+    "name": "rules-for-ai",
+    "ja": "複数の AI コーディングエージェントで共有できるルールとスキル集",
+    "en": "Portable rules and skills for AI coding agents"
   }
 ]

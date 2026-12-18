@@ -68,7 +68,7 @@
       "description": [
         "複数の個人向け金融サービスを統合した Web プラットフォームの開発",
         "Ruby on Rails によるバックエンドと管理画面の機能開発",
-        "使用技術：MySQL、Redis、Sidekiq、AWS"
+        "Terraform を用いたインフラ構築"
       ]
     },
     {
@@ -87,9 +87,16 @@
       ]
     }
   ],
-  "education": {
-    "degree": "修士（理学）・惑星大気科学",
-    "university": "岡山大学大学院 自然科学研究科",
-    "period": "2017年 〜 2019年"
-  }
+  "education": [
+    {
+      "degree": "修士（理学）・惑星大気科学",
+      "university": "岡山大学大学院 自然科学研究科",
+      "period": "2017年 〜 2019年"
+    },
+    {
+      "degree": "学士（理学）",
+      "university": "岡山大学 地球科学科",
+      "period": "2013年 〜 2017年"
+    }
+  ]
 }

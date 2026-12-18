@@ -68,7 +68,7 @@
       "description": [
         "A web platform that combines multiple consumer financial services",
         "Developed the backend and admin panel features with Ruby on Rails",
-        "MySQL, Redis, Sidekiq, AWS"
+        "Infrastructure construction using Terraform"
       ]
     },
     {
@@ -87,9 +87,16 @@
       ]
     }
   ],
-  "education": {
-    "degree": "Master of Science (Planetary Atmospheric Science)",
-    "university": "Graduate School of Natural Science and Technology, Okayama University",
-    "period": "2017 - 2019"
-  }
+  "education": [
+    {
+      "degree": "Master of Science (Planetary Atmospheric Science)",
+      "university": "Graduate School of Natural Science and Technology, Okayama University",
+      "period": "2017 - 2019"
+    },
+    {
+      "degree": "Bachelor of Science",
+      "university": "Department of Earth Sciences, Okayama University",
+      "period": "2013 - 2017"
+    }
+  ]
 }

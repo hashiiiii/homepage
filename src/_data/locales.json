@@ -3,19 +3,19 @@
     "root": "/",
     "other": "en",
     "switchLabel": "日本語に切り替える",
-    "work": "DeNA でゲームの共通基盤を開発しています。",
-    "projects": "個人では Zig で開発ツールを書いたり、Unity のライブラリを作ったりしています。",
-    "research": "大学院では惑星の大気を研究していました。",
-    "demo": "デモ",
+    "work": "ゲームエンジニア（クライアント, サーバー）と 1 児と 1 匹のパパをやっています。",
+    "projects": "趣味で OSS を作ったりしてます。",
+    "research": "学生の頃は火星の風の研究をしていました。",
+    "demo": "demo",
     "footnotes": "脚注"
   },
   "en": {
     "root": "/en/",
     "other": "ja",
     "switchLabel": "Switch to English",
-    "work": "I build shared infrastructure for games at DeNA.",
-    "projects": "In my spare time, I write developer tools in Zig and build libraries for Unity.",
-    "research": "I studied planetary atmospheres in grad school.",
+    "work": "I work as a game engineer (client and server side) and I am a dad to one child and one pet.",
+    "projects": "I create open-source software as a hobby.",
+    "research": "When I was a student, I researched Martian winds.",
     "demo": "demo",
     "footnotes": "Footnotes"
   }
