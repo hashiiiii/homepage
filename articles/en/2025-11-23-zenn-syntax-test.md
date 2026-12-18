@@ -1,46 +1,48 @@
 ---
-title: 'Testing Zenn’s Extended Markdown Syntax'
-excerpt: 'A rendering test for Zenn Editor’s Markdown extensions, including message boxes, collapsible sections, and embeds.'
+title: Testing Zenn’s Markdown extensions
+excerpt: >-
+  This post checks how Zenn Editor renders message boxes, collapsible sections,
+  embeds, and other Markdown extensions.
 ---
 
-# Testing Zenn’s Extended Markdown Syntax
+# Checking the Zenn Editor integration
 
-This post checks whether Zenn Editor’s Markdown extensions work as expected.
+I’m using this post to check that Zenn Editor’s Markdown extensions work as expected.
 
 ## Message boxes
 
 ### Standard message
 
 :::message
-This is a standard message box. Use it to highlight important information.
+This is a standard message box. Use it to draw attention to important information.
 :::
 
 ### Warning
 
 :::message alert
-This is a warning box. Use it for information that needs extra attention.
+This is a warning box. Use it to flag something readers should watch out for.
 :::
 
 ## Collapsible sections
 
 :::details Click to expand
-The hidden content appears here.
+Here’s what you’ll see when you expand this section.
 
 - Item 1
 - Item 2
 - Item 3
 
-You can put longer explanations or extra information here.
+You can put a longer explanation or extra details here.
 :::
 
 ## Nested containers
 
-::::details Outer heading
+::::details Outer container
 This is the outer container.
 
 :::message
-This message box is nested inside it.
-You can combine several kinds of containers.
+This message box sits inside it.
+You can combine several containers this way.
 :::
 
 ::::
@@ -86,17 +88,17 @@ for i in range(10):
 
 ### Inline math
 
-Einstein’s mass–energy equivalence: $E = mc^2$
+Einstein’s equation for mass–energy equivalence is $E = mc^2$.
 
 ### Display math
 
-The Gaussian integral:
+The Gaussian integral
 
 $$
 \int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
 $$
 
-Euler’s identity:
+Euler’s identity
 
 $$
 e^{i\pi} + 1 = 0
@@ -104,7 +106,7 @@ $$
 
 ## Tables
 
-| Language   | Difficulty | Use case                        |
+| Language   | Difficulty | Uses                            |
 | ---------- | ---------- | ------------------------------- |
 | TypeScript | A          | Web development                 |
 | Python     | B          | Data analysis, machine learning |
@@ -130,21 +132,21 @@ $$
 
 ### Task list
 
-- [x] A completed task
+- [x] Completed task
 - [x] Another completed task
-- [ ] An unfinished task
+- [ ] Unfinished task
 - [ ] Another unfinished task
 
-## Blockquotes
+## Block quotes
 
-> This is a quotation.
-> A quotation can span multiple lines.
+> This is a block quote.
+> It can span multiple lines.
 >
-> — Author
+> — Author’s name
 
 ## Horizontal rules
 
-Here’s a horizontal rule.
+A horizontal rule should appear below this line.
 
 ---
 
@@ -154,10 +156,10 @@ Here’s a horizontal rule.
 
 ```mermaid
 graph TD
-    A[Start] --> B{Condition}
-    B -->|Yes| C[Process 1]
-    B -->|No| D[Process 2]
-    C --> E[End]
+    A[開始] --> B{条件分岐}
+    B -->|Yes| C[処理1]
+    B -->|No| D[処理2]
+    C --> E[終了]
     D --> E
 ```
 
@@ -169,15 +171,15 @@ sequenceDiagram
     participant Server
     participant Database
 
-    Client->>Server: Send request
-    Server->>Database: Fetch data
-    Database-->>Server: Return data
-    Server-->>Client: Return response
+    Client->>Server: リクエスト送信
+    Server->>Database: データ取得
+    Database-->>Server: データ返却
+    Server-->>Client: レスポンス返却
 ```
 
 ## Links
 
-[Zenn’s official website](https://zenn.dev)
+[Zenn’s website](https://zenn.dev)
 
 [GitHub](https://github.com)
 
@@ -189,11 +191,11 @@ sequenceDiagram
 
 ### Setting image dimensions with Zenn syntax
 
-Set the width to 250 px:
+This image should be 250 pixels wide.
 
 ![](https://placehold.co/600x400/16161e/c0caf5?text=Width+250px =250x)
 
-Set the height to 200 px without specifying a width:
+This one should be 200 pixels tall, with no width specified.
 
 ![](https://placehold.co/600x400/16161e/c0caf5?text=Height+200px =x200)
 
@@ -219,13 +221,13 @@ def hello(name: str) -> str:
 print(hello("World"))
 ```
 
-## Testing footnotes
+## Footnotes
 
-Here’s a footnote[^1]. You can also use more than one[^2].
+Here’s a footnote[^1]. You can use more than one[^2].
 
 [^1]: This is the first footnote.
 
-[^2]: This is the second footnote. You can include a longer explanation here too.
+[^2]: This is the second footnote. You can also put a longer explanation here.
 
 ## Embedded content
 
@@ -233,7 +235,7 @@ Here’s a footnote[^1]. You can also use more than one[^2].
 
 https://www.youtube.com/watch?v=dQw4w9WgXcQ
 
-### Tweet
+### Twitter post
 
 https://twitter.com/jack/status/20
 
@@ -241,24 +243,24 @@ https://twitter.com/jack/status/20
 
 https://github.com/zenn-dev/zenn-editor
 
-### CodePen
+### CodePen example
 
 https://codepen.io/sosuke/pen/Pjoqqp
 
 ## Inline code
 
-You can write code inline, like this: `const greeting = 'Hello, World!';`.
+You can include code like `const greeting = 'Hello, World!';` in a sentence.
 
 ## Link cards
 
-A URL on a line of its own appears as a link card:
+A URL on a line of its own should appear as a link card.
 
 https://zenn.dev
 
 ## Summary
 
-This post tested the main Markdown extensions in Zenn Editor.
+That covers the main Markdown extensions in Zenn Editor.
 
 :::message
-If everything displays correctly, the Zenn Editor integration is working!
+If everything above looks right, the Zenn Editor integration works!
 :::

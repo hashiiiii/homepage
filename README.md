@@ -33,12 +33,11 @@ published: false
 Run `bun run preview` to view drafts at [localhost:8000](http://localhost:8000) with the Zenn CLI (requires Node.js 22.12+).  
 Reference images as `/images/blog/<filename>`.
 
-Set `published: true` and run `bun run build` locally. For missing English files only, the build uses [Codex CLI](https://developers.openai.com/codex/cli/) and the repository's [`$translate-article`](.agents/skills/translate-article/SKILL.md) skill. Sign in with `codex login` before the first translation.
+Set `published: true` when the Japanese post is ready. Write the English version in `articles/en/<slug>.md` with a title, an excerpt, and a Markdown body. It inherits the date and reading time from the Japanese post.
 
-- Local posts: `articles/en/<slug>.md`
-- Published Zenn posts discovered via RSS: `articles/en/zenn/<slug>.md` and `images/zenn/<slug>/`
+The skill also finds posts in the Zenn RSS feed. It saves translations in `articles/en/zenn/<slug>.md` and images in `images/zenn/<slug>/`.
 
-Review the output with `bun run dev` and commit the generated files. To regenerate a translation, remove its English file and rebuild. Dev, tests, CI, and Vercel never run Codex. `bun test` checks that published local posts have both Japanese and English versions.
+Preview the result with `bun run dev` and commit the Markdown and any new images together. Both `bun test` and `bun run build` fail if a published local post lacks a published English version. The build reads existing files and runs independently of Codex.
 
 ## Checks
 

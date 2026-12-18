@@ -1,98 +1,104 @@
 ---
-title: 'Introducing RectPop, an Open Source Floating UI Library for Unity'
-excerpt: 'How RectPop uses a RectTransform and a Canvas to position reusable tooltips, popovers, and context menus in Unity.'
+title: I built RectPop to make floating UI easier in Unity
+excerpt: >-
+  My new open source library handles positioning for tooltips, popovers, and
+  context menus across different screen resolutions.
 date: '2025-01-05'
-readTime: '4 min'
+readTime: 4 min
 ---
 
 # RectPop
 
 https://github.com/hashiiiii/RectPop
 
-See the README for the details. I’ve also put together a [Japanese version of the documentation](https://github.com/hashiiiii/RectPop/blob/main/README_JA.md).
+The README covers the details. I’ve also put together [a Japanese version](https://github.com/hashiiiii/RectPop/blob/main/README_JA.md) if you’d prefer to read that.
 
-# Update: February 10, 2025
+# Update, February 10, 2025
 
-As of v2.0.0, I’ve removed the built-in implementations for **R3** and **UniRx**. I didn’t like the idea of making people take on other open source dependencies just to use RectPop. I’ve kept the integration examples for both libraries, so you can use those as a starting point if you want to integrate either one yourself.
+I removed built-in support for **R3** and **UniRx** in v2.0.0. I felt that having to pull in other open source libraries just to use RectPop made it harder to get started. I left the examples in place to show you how to integrate either library yourself.
 
-# Update: January 20, 2025
+# Update, January 20, 2025
 
-Version 1.1.0 added support for **R3** and **UniRx**. Previously, the only way to handle events was to register callbacks with C# events. With this release, you could write this instead:
+With v1.1.0, you can now use RectPop with **R3** and **UniRx**.
 
-```csharp
+Previously you had to use callbacks for C# events. Now you can also write code like this.
+
+```cs
 FooObservable.Subscribe(DoSomething).AddTo(disposable);
 ```
 
-An editor extension enabled the R3 and UniRx features dynamically. When it detected either library in the project, it resolved the assembly references and set the appropriate scripting define symbols. There was nothing extra for the user to configure.
+An editor extension enables the R3 and UniRx features on demand. When it finds either library in your project, it resolves the assembly references and sets the scripting define symbols for you. There’s nothing to configure by hand.
 
 # Why I built it
 
-At some point in game development, you’re bound to need a tooltip, popover, or context menu. Think of the tooltips in Minecraft, for example.
+If you make games, sooner or later you’ll need a tooltip, a popover, or a context menu. Here’s what I mean, using Minecraft as an example.
 
-https://minecraft.wiki/w/Tooltip
+https://ja.minecraft.wiki/w/%E3%83%84%E3%83%BC%E3%83%AB%E3%83%81%E3%83%83%E3%83%97
 
-Here’s a situation I run into a lot: **the exact UI I want already exists, but it’s tied so closely to one screen that I can’t reuse it anywhere else.** Turning an existing GameObject into a Prefab in the Unity Editor is easy. Things get a little trickier when you want to:
+Here’s a familiar problem. **Someone’s already built exactly the tooltip you want, but it’s so tightly coupled to another part of the UI that you can’t reuse it.** Turning an existing GameObject into a prefab is easy in the Unity Editor. Sharing it across the game gets trickier once you factor in a few common requirements.
 
 - Reuse a single instance.
-- Keep the implementation loosely coupled.
+- Keep the pieces loosely coupled.
 - Support multiple screen resolutions.
 
-One of the first Unity APIs that comes to mind is [Transform.SetParent](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Transform.SetParent.html). But if you build around that, each object still needs a reference to the floating UI. That doesn’t quite meet the requirements. In my experience, sooner or later someone gets fed up and writes a loosely coupled, event-driven solution.
+You might think of reaching for Unity’s [Transform.SetParent](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Transform.SetParent.html). The trouble is that each object would still need a reference to the floating UI. That only gets us partway there. In my experience, sooner or later someone loses patience and writes a loosely coupled, event-driven version.
 
-I decided to tackle that problem by releasing a reusable implementation as an open source library called **RectPop**.
+I wanted a reusable solution, so I built **RectPop** and released it as open source.
 
 # How it works
 
-Pass in an object with a `RectTransform` and the `Canvas` it sits on. RectPop returns the settings you need to display the floating UI.
+Pass RectPop any object with a `RectTransform` along with the `Canvas` it’s on. RectPop returns the settings you need to display the floating UI.
 
-That’s really the whole job: **take a `RectTransform` and a `Canvas` and work out how to position the floating UI**. As I mentioned earlier, building the tooltip or popover itself in the Unity Editor is straightforward, so I left that part out of the library.
+That’s all RectPop does with the `RectTransform` and `Canvas`. It works out the placement. Building the tooltip or popover itself is easy enough in the Unity Editor, so I left that part up to you.
 
-Apply the result to your Prefab and the floating UI appears in the right position and orientation. There are a few different placement modes, which I’ll get to in a moment.
+Apply the result to your prefab and the floating UI should pop up in the right place, facing the right way. There are a few display modes to choose from, which I’ll get to in a moment.
 
 ![RectPop positioning floating UI next to different target objects](/images/zenn/bc7a0e34eaef86/positions.gif)
 
-You can find the [example project on GitHub](https://github.com/hashiiiii/RectPop/tree/main/Assets/RectPop/Examples). Clone the repository and give it a try.
+You’ll find [the code for this demo here](https://github.com/hashiiiii/RectPop/tree/main/Assets/RectPop/Examples). Use `git clone` to grab a copy and try it out.
 
 # Features
 
-## Reuse floating UI across screens
+## Reuse the same floating UI
 
-The quickest way to see how this works is to look at the two scripts behind the demo:
+The quickest way to see how this works is to look at the code behind that demo.
 
 https://github.com/hashiiiii/RectPop/blob/main/Assets/RectPop/Examples/Sources/Example02Request.cs
 
 https://github.com/hashiiiii/RectPop/blob/main/Assets/RectPop/Examples/Sources/Example02Result.cs
 
-## Keep the UI inside the visible area
+## Keep the UI on screen
 
-Applying the calculated result keeps the floating UI on screen in most cases. RectPop also provides a method to apply the result:
+Applying the calculated settings to your floating UI keeps it on screen in most cases. RectPop also provides a method that applies them for you.
 
 https://github.com/hashiiiii/RectPop/blob/d3b9677035305370e21ac6dfa50156307ed45192/Assets/RectPop/Sources/Runtime/PopHandler.cs#L48
 
-## Use any Canvas render mode
+## Support for every render mode
 
-RectPop supports all three values of `Canvas.RenderMode`: `ScreenSpaceOverlay`, `ScreenSpaceCamera`, and `WorldSpace`.
+RectPop works with all three values of `Canvas.RenderMode` (`ScreenSpaceOverlay`, `ScreenSpaceCamera`, and `WorldSpace`).
 
-## Choose how the UI floats
+## Positioning options
 
-You can choose from three placement modes.
+The README shows the three available modes.
 
-https://github.com/hashiiiii/RectPop/blob/main/README.md#mode
+https://github.com/hashiiiii/RectPop/blob/main/README_JA.md#%E3%83%A2%E3%83%BC%E3%83%89
 
-You can also specify an offset from the reference point.
+You can also offset the floating UI from its anchor point.
 
-## Support multiple resolutions
+## Support for multiple resolutions
 
 Here’s the GIF from the top of the README.
 
 ![The same floating UI staying aligned with different objects as the screen resolution changes](/images/zenn/bc7a0e34eaef86/resolutions.gif)
 
-This example displays a single floating UI over a variety of base objects. RectPop converts between coordinate systems as part of the calculation, so the UI stays in place even when the resolution changes.
+Notice how the same floating UI appears over several different objects. RectPop converts the coordinates as part of the calculation, so the UI stays in place even as the resolution changes.
 
 # Wrapping up
 
-That’s it!
+That’s about it.
 
-I’d start by cloning the repository, running the examples, and following along in the source. It’s a small module, so it should be pretty easy to trace. (I’m glad I just barely met my goal of getting this out before the first day back at work. It’s 11:28 p.m. on January 5, 2025.)
+I’d start by cloning the repository, running the examples, and following along in the source. It’s a small library, so it should be easy to trace what’s going on.
 
-It’d be a little lonely if nobody saw it… If it catches your interest, a star on [GitHub](https://github.com/hashiiiii/RectPop) would make my day.
+(I wanted to get this out before going back to work. Glad I made it, if only just. January 5, 2025, 23:28.)
+
+I’d be a little sad if nobody ever saw this… So if it catches your interest, it’d make my day if you clicked `Star` on GitHub.
