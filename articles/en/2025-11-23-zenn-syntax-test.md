@@ -187,17 +187,17 @@ sequenceDiagram
 
 ### Standard image
 
-![Sample Image](https://placehold.co/600x400/16161e/c0caf5?text=Sample+Image)
+![Sample Image](/images/blog/2025-11-23-zenn-syntax-test/sample.svg)
 
 ### Setting image dimensions with Zenn syntax
 
 This image should be 250 pixels wide.
 
-![](https://placehold.co/600x400/16161e/c0caf5?text=Width+250px =250x)
+![](/images/blog/2025-11-23-zenn-syntax-test/width.svg =250x)
 
 This one should be 200 pixels tall, with no width specified.
 
-![](https://placehold.co/600x400/16161e/c0caf5?text=Height+200px =x200)
+![](/images/blog/2025-11-23-zenn-syntax-test/height.svg =x200)
 
 ## Code blocks with filenames
 

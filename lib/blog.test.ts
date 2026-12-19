@@ -3,6 +3,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { loadLocalPosts, parseZennFeed } from "./blog";
+import { readMarkdown } from "./frontmatter";
 
 describe("loadLocalPosts", () => {
   let directory: string;
@@ -17,6 +18,27 @@ describe("loadLocalPosts", () => {
   function write(name: string, article: string) {
     return Bun.write(join(directory, name), article);
   }
+
+  it("parses YAML with a BOM and CRLF without consuming separators in the Markdown body", async () => {
+    const content = "\r\nText\r\n---\r\nMore";
+    await write("post.md", `\uFEFF---\r\ntitle: 'A: B'\r\ntopics: [one, two]\r\npublished: true\r\n---\r\n${content}`);
+    expect(await readMarkdown(join(directory, "post.md"))).toEqual({
+      data: { title: "A: B", topics: ["one", "two"], published: true },
+      content,
+    });
+    await write("no-header.md", content);
+    expect(await readMarkdown(join(directory, "no-header.md"))).toEqual({ data: {}, content });
+  });
+
+  it.each([
+    ["missing closing ---", "---\ntitle: Post\n"],
+    ["invalid YAML", "---\ntitle: [Post\n---\nText"],
+    ["YAML mapping", "---\n- Post\n---\nText"],
+    ["published must be true or false", "---\npublished: 'false'\n---\nText"],
+  ])("rejects malformed front matter: %s", async (error, text) => {
+    await write("invalid.md", text);
+    await expect(loadLocalPosts(directory)).rejects.toThrow(error);
+  });
 
   it("inherits the original date and reading time but renders the translation’s title, excerpt and body", async () => {
     await write("post.md", "---\ntitle: 記事\ndate: '2026-01-01'\nreadTime: 3 min\npublished: true\n---\n本文");

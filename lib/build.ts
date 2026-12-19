@@ -4,9 +4,29 @@ import { fetchZennPosts, loadLocalPosts } from "./blog";
 
 type Site = Map<string, string | Bun.BunFile>;
 
+function collectImages(html: string, page: string, paths: Set<string>) {
+  const base = new URL(page, "https://hashiiiii.com");
+  function add(value: string | null) {
+    if (!value) return;
+    const url = URL.parse(value.replaceAll("&amp;", "&"), base);
+    if (url?.origin === base.origin && url.pathname.startsWith("/images/")) {
+      paths.add(decodeURIComponent(url.pathname.slice(1)));
+    }
+  }
+
+  new HTMLRewriter()
+    .on("[src], [href], [poster], [srcset]", {
+      element(tag) {
+        for (const attr of ["src", "href", "poster"]) add(tag.getAttribute(attr));
+        for (const item of tag.getAttribute("srcset")?.split(",") ?? []) add(item.trim().split(/\s+/)[0]);
+      },
+    })
+    .transform(html);
+}
+
 export async function renderSite(
   zennPosts: Awaited<ReturnType<typeof fetchZennPosts>>,
-  { articles = "articles", dev = false } = {},
+  { articles = "articles", images = "images", dev = false } = {},
 ) {
   const localPosts = await loadLocalPosts(articles);
   if (!dev) {
@@ -18,6 +38,7 @@ export async function renderSite(
   const products = await Bun.file("src/_data/products.json").json();
   const engine = new Liquid({ root: ["src", "src/_includes"], cache: true });
   const site: Site = new Map();
+  const referenced = new Set<string>();
 
   async function page(lang: string, path: string, template: string, data: object) {
     const url = `${locales[lang].root}${path}`;
@@ -26,7 +47,9 @@ export async function renderSite(
     if (site.has(file)) throw new Error(`Duplicate page URL: ${url}`);
     const context = { ...data, lang, locales, url };
     const content = await engine.renderFile(template, context);
-    site.set(file, await engine.renderFile("layouts/base.liquid", { ...context, content }));
+    const html = await engine.renderFile("layouts/base.liquid", { ...context, content });
+    collectImages(html, url, referenced);
+    site.set(file, html);
   }
 
   for (const lang of Object.keys(locales)) {
@@ -38,7 +61,14 @@ export async function renderSite(
     await page(post.lang, `blog/${post.id}/`, "blog/post.liquid", { post, title: post.title });
   }
 
-  for (const path of new Bun.Glob("{css,images,public}/**/*").scanSync(".")) {
+  // Match actual image files, never use an HTML attribute as a filesystem path.
+  for (const file of new Bun.Glob("**/*").scanSync(images)) {
+    const path = `images/${file}`;
+    if (referenced.delete(path)) site.set(path, Bun.file(`${images}/${file}`));
+  }
+  if (!dev && referenced.size) throw new Error(`Missing images: ${[...referenced].join(", ")}`);
+
+  for (const path of new Bun.Glob("{css,public}/**/*").scanSync(".")) {
     site.set(path, Bun.file(path));
   }
   site.set("css/zenn-content.css", Bun.file("node_modules/zenn-content-css/lib/index.css"));

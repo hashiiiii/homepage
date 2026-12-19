@@ -13,7 +13,6 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@11ty/gray-matter": "^3.0.0",
     "liquidjs": "10.30.0",
     "zenn-content-css": "^0.5.17",
     "zenn-markdown-html": "^0.5.17"

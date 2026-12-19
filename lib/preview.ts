@@ -1,5 +1,5 @@
-import matter from "@11ty/gray-matter";
 import { renderMarkdown } from "./blog";
+import { readMarkdown } from "./frontmatter";
 
 function page(title: string, body: string) {
   return new Response(
@@ -46,7 +46,7 @@ export function servePreview({ port, root = "." }: { port: number; root?: string
       for (const file of articles) {
         const url = `/${encodeURI(file.slice(0, -3))}`;
         if (pathname !== "/" && pathname !== url) continue;
-        const { data, content } = matter(await Bun.file(`${root}/${file}`).text());
+        const { data, content } = await readMarkdown(`${root}/${file}`);
         const title = `${data.published === true ? "" : "[下書き] "}${data.title || file}`;
         if (pathname === url) {
           const html = await renderMarkdown(content);

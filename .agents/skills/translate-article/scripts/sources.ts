@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import matter from "@11ty/gray-matter";
 import { fetchZennPosts, ZENN_URL } from "../../../../lib/blog";
+import { readMarkdown } from "../../../../lib/frontmatter";
 
 function zennSlug(url: string) {
   const slug = url.split("/").pop();
@@ -12,7 +12,7 @@ async function listMissing() {
   for (const name of new Bun.Glob("*.md").scanSync("articles")) {
     if (await Bun.file(`articles/en/${name}`).exists()) continue;
     const path = `articles/${name}`;
-    if (matter(await Bun.file(path).text()).data.published === true) console.log(path);
+    if ((await readMarkdown(path)).data.published === true) console.log(path);
   }
 
   for (const { externalUrl } of await fetchZennPosts()) {

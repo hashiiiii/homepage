@@ -2,7 +2,7 @@ import { expect, it } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import matter from "@11ty/gray-matter";
+import { readMarkdown } from "./frontmatter";
 
 async function missingArticles(directory: string) {
   const names = new Set(new Bun.Glob("*.md").scanSync(directory));
@@ -10,7 +10,7 @@ async function missingArticles(directory: string) {
 
   async function read(path: string) {
     const file = Bun.file(path);
-    if (await file.exists()) return matter(await file.text());
+    if (await file.exists()) return readMarkdown(path);
   }
 
   const missing = [];
@@ -20,8 +20,9 @@ async function missingArticles(directory: string) {
     const ja = await read(jaPath);
     const en = await read(enPath);
     if (ja?.data.published === true) {
-      if (!ja.data.title?.trim() || !ja.content.trim()) missing.push(jaPath);
-      if (!en || en.data.published === false || !en.data.title?.trim() || !en.content.trim()) missing.push(enPath);
+      if (!String(ja.data.title || "").trim() || !ja.content.trim()) missing.push(jaPath);
+      if (!en || en.data.published === false || !String(en.data.title || "").trim() || !en.content.trim())
+        missing.push(enPath);
     } else if (en?.data.published === true || (!ja && en && en.data.published !== false)) {
       missing.push(jaPath);
     }

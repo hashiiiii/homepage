@@ -19,11 +19,11 @@ It’s quicker to show you. Here’s a demo of each tool.
 
 **Chrome extension**
 
-![Reviewing a Unity asset diff in GitHub’s Files changed tab with the PrefabLens Chrome extension](/images/zenn/2efea432e7e5bf/extension-01.gif)
+![Reviewing a Unity asset diff in GitHub’s Files changed tab with the PrefabLens Chrome extension](/images/zenn/2efea432e7e5bf/extension-01.webp)
 
 **Unity plugin**
 
-![Selecting an asset and inspecting its changes inside the Unity Editor](/images/zenn/2efea432e7e5bf/editor-01.gif)
+![Selecting an asset and inspecting its changes inside the Unity Editor](/images/zenn/2efea432e7e5bf/editor-01.webp)
 
 **CLI**
 
@@ -47,7 +47,7 @@ If you run into a bug, I’d appreciate a report on GitHub Issues.
 
 Ever opened the Files changed tab on GitHub, caught a glimpse of UnityYAML, and quietly closed it again?
 
-![Scrolling through a raw UnityYAML diff in GitHub’s Files changed tab](/images/zenn/2efea432e7e5bf/github-diff.gif)
+![Scrolling through a raw UnityYAML diff in GitHub’s Files changed tab](/images/zenn/2efea432e7e5bf/github-diff.webp)
 
 GitHub shows the raw UnityYAML diff, which takes a lot of work to review. Other important files, including those with the `.asset` extension, have the same problem. I bet plenty of us have missed a change in one of those and regretted it later.
 
@@ -124,7 +124,7 @@ As I mentioned earlier, the diff engine runs as WASM. All the processing happens
 
 Open `Window > PrefabLens`. On the left, you’ll see the UnityYAML assets that differ from the ref you chose as the base. Select an asset to see its semantic diff on the right.
 
-![The asset list and the selected asset’s semantic diff in the PrefabLens window](/images/zenn/2efea432e7e5bf/editor-01.gif)
+![The asset list and the selected asset’s semantic diff in the PrefabLens window](/images/zenn/2efea432e7e5bf/editor-01.webp)
 
 The part I cared most about was letting you use any ref as the base, whether it’s a branch, a tag, or a commit. Remember the problem of staring at HEAD and trying to guess what changed? Now you can leave your feature branch checked out and compare it with the base branch inside Unity. You can retire `Foo-old.prefab`, too.
 

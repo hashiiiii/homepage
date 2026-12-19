@@ -29,12 +29,7 @@
   <link rel="stylesheet" href="/css/pages.css" />
   <title>{% if title %}{{ title | escape }} | {% endif %}hashiiiii</title>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-EW66F2QF0H"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-EW66F2QF0H');
-  </script>
+  <script defer src="/public/analytics.js"></script>
 </head>
 <body{% if home %} class="home"{% endif %}>
   {% include "header.liquid" %}

@@ -34,6 +34,8 @@ it("writes bilingual pages and assets, removing stale output and excluding draft
   for (const prefix of ["", "en/"]) {
     const home = load(await output(`${prefix}index.html`).text());
     expect(home("body").hasClass("home")).toBe(true);
+    expect(home("script:not([src])")).toHaveLength(0);
+    expect(home('script[src="/public/analytics.js"]')).toHaveLength(1);
     expect(home(`.posts a[href="/${prefix}blog/example/"]`)).toHaveLength(1);
     expect(await output(`${prefix}resume/index.html`).exists()).toBe(true);
     expect(await output(`${prefix}blog/example/index.html`).exists()).toBe(true);
@@ -45,7 +47,7 @@ it("writes bilingual pages and assets, removing stale output and excluding draft
   expect(article(".znc strong").text()).toBe("Body");
   const zenn = load(await output("en/blog/zenn-remote/index.html").text());
   expect(zenn("a.language").attr("href")).toBe("https://zenn.dev/hashiiiii/articles/remote");
-  for (const file of ["css/global.css", "css/zenn-content.css", "public/favicon.ico"]) {
+  for (const file of ["css/global.css", "css/zenn-content.css", "public/favicon.ico", "public/analytics.js"]) {
     expect(output(file).size).toBeGreaterThan(0);
   }
 });
@@ -64,4 +66,36 @@ it("rejects duplicate output paths instead of overwriting a translated post", as
   await Bun.write(join(articles, "en/zenn-remote.md"), english);
   await Bun.write(join(articles, "en/zenn/remote.md"), english);
   await expect(renderSite([], { articles })).rejects.toThrow("Duplicate page URL: /en/blog/zenn-remote/");
+});
+
+it("copies only images referenced by rendered pages, including encoded paths and links", async () => {
+  const images = join(root, "images");
+  for (const file of ["shared image.png", "linked.webp", "draft.gif", "unused.png"]) {
+    await Bun.write(join(images, "blog", file), file);
+  }
+  await Bun.write(join(articles, "example.md"), `${original}\n\n![image](/images/blog/shared%20image.png?v=1#top)`);
+  await Bun.write(
+    join(articles, "en/example.md"),
+    `${english}\n\n[Link](/images/blog/linked.webp)\n\n\`![code](/images/blog/unused.png)\`\n\n![remote](https://example.org/images/blog/unused.png)`,
+  );
+  await Bun.write(
+    join(articles, "draft.md"),
+    `${original.replace("true", "false")}\n\n![draft](/images/blog/draft.gif)`,
+  );
+  const site = await renderSite([], { articles, images });
+  expect([...site.keys()].filter((path) => path.startsWith("images/")).sort()).toEqual([
+    "images/blog/linked.webp",
+    "images/blog/shared image.png",
+  ]);
+  const stale = join(root, "_site/images/blog/draft.gif");
+  await Bun.write(stale, "old");
+  await writeSite(site, root);
+  expect(await Bun.file(stale).exists()).toBe(false);
+  expect(await Bun.file(join(root, "_site/images/blog/shared image.png")).text()).toBe("shared image.png");
+  expect(await Bun.file(join(images, "blog/draft.gif")).exists()).toBe(true);
+});
+
+it("reports missing images in published articles", async () => {
+  await Bun.write(join(articles, "en/example.md"), `${english}\n\n![missing](/images/blog/no-such-image.png)`);
+  await expect(renderSite([], { articles })).rejects.toThrow("Missing images: images/blog/no-such-image.png");
 });

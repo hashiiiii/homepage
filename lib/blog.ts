@@ -1,6 +1,6 @@
 import { basename } from "node:path";
-import matter from "@11ty/gray-matter";
 import markdownToHtml from "zenn-markdown-html";
+import { readMarkdown } from "./frontmatter";
 
 interface Article {
   lang: "ja" | "en";
@@ -21,7 +21,7 @@ interface LocalPost extends Omit<Article, "content"> {
 export const ZENN_URL = "https://zenn.dev/hashiiiii";
 
 async function readArticle(path: string, id: string, lang: Article["lang"]): Promise<Article | undefined> {
-  const { content, data } = matter(await Bun.file(path).text());
+  const { content, data } = await readMarkdown(path);
   if (lang === "ja" ? data.published !== true : data.published === false) return;
 
   return {

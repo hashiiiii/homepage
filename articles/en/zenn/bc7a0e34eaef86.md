@@ -53,7 +53,7 @@ That’s all RectPop does with the `RectTransform` and `Canvas`. It works out th
 
 Apply the result to your prefab and the floating UI should pop up in the right place, facing the right way. There are a few display modes to choose from, which I’ll get to in a moment.
 
-![RectPop positioning floating UI next to different target objects](/images/zenn/bc7a0e34eaef86/positions.gif)
+![RectPop positioning floating UI next to different target objects](/images/zenn/bc7a0e34eaef86/positions.webp)
 
 You’ll find [the code for this demo here](https://github.com/hashiiiii/RectPop/tree/main/Assets/RectPop/Examples). Use `git clone` to grab a copy and try it out.
 
@@ -89,7 +89,7 @@ You can also offset the floating UI from its anchor point.
 
 Here’s the GIF from the top of the README.
 
-![The same floating UI staying aligned with different objects as the screen resolution changes](/images/zenn/bc7a0e34eaef86/resolutions.gif)
+![The same floating UI staying aligned with different objects as the screen resolution changes](/images/zenn/bc7a0e34eaef86/resolutions.webp)
 
 Notice how the same floating UI appears over several different objects. RectPop converts the coordinates as part of the calculation, so the UI stays in place even as the resolution changes.
 

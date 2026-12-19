@@ -190,17 +190,17 @@ sequenceDiagram
 
 ### 通常の画像
 
-![Sample Image](https://placehold.co/600x400/16161e/c0caf5?text=Sample+Image)
+![Sample Image](/images/blog/2025-11-23-zenn-syntax-test/sample.svg)
 
 ### 画像サイズ指定（Zenn記法）
 
 幅250pxに指定：
 
-![](https://placehold.co/600x400/16161e/c0caf5?text=Width+250px =250x)
+![](/images/blog/2025-11-23-zenn-syntax-test/width.svg =250x)
 
 幅を指定せず高さ200pxに指定：
 
-![](https://placehold.co/600x400/16161e/c0caf5?text=Height+200px =x200)
+![](/images/blog/2025-11-23-zenn-syntax-test/height.svg =x200)
 
 ## コードブロック（ファイル名付き）
 
