@@ -1,5 +1,5 @@
 import { basename } from "node:path";
-import matter from "gray-matter";
+import matter from "@11ty/gray-matter";
 import markdownToHtml from "zenn-markdown-html";
 
 interface Article {
@@ -35,6 +35,10 @@ async function readArticle(path: string, id: string, lang: Article["lang"]): Pro
   };
 }
 
+export function renderMarkdown(content: string) {
+  return markdownToHtml(content, { embedOrigin: "https://embed.zenn.studio" });
+}
+
 async function renderPost(post: Article, hasTranslation: boolean, originalUrl?: string): Promise<LocalPost> {
   const { content, ...metadata } = post;
   const source = `${post.lang}: [${post.id}]`;
@@ -42,7 +46,7 @@ async function renderPost(post: Article, hasTranslation: boolean, originalUrl?: 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(post.date)) throw new Error(`${source} date must be in YYYY-MM-DD format`);
   if (!content.trim()) throw new Error(`${source} content is required`);
 
-  const html = await markdownToHtml(content, { embedOrigin: "https://embed.zenn.studio" });
+  const html = await renderMarkdown(content);
   return { ...metadata, html, hasTranslation, originalUrl };
 }
 

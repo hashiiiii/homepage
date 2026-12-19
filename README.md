@@ -1,22 +1,23 @@
 # [hashiiiii.com](https://hashiiiii.com)
 
-A bilingual personal site and blog built with Eleventy and Liquid.
+A bilingual personal site and blog built with Bun and LiquidJS.
 
 ## Development
 
-Use the [Bun](https://bun.sh/) version in [`.bun-version`](.bun-version).
+Use the [Bun](https://bun.sh/) version in [`.bun-version`](.bun-version). [bunfig.toml](bunfig.toml) runs CLI tools with Bun, so local development does not require a separate Node.js installation.
 
 ```sh
 bun install --frozen-lockfile
 bun run dev
 ```
 
-Open [localhost:8080](http://localhost:8080) for Japanese or [/en/](http://localhost:8080/en/) for English.  
-Edit templates in `src/`, styles in `css/`, and profile, product, and resume data in `src/_data/`.
+Open [127.0.0.1:8080](http://127.0.0.1:8080) for Japanese or [/en/](http://127.0.0.1:8080/en/) for English. Use `bun run dev --port=8081` to change the port.
+
+The dev server renders pages in memory and reloads the browser when `src/`, `articles/`, `css/`, `images/`, or `public/` changes. Edit Liquid templates in `src/` and profile, product, and resume data in `src/_data/`.
 
 ## Writing posts
 
-Create `articles/<slug>.md` with YAML front matter and a Markdown body:
+Create `articles/<slug>.md` with YAML front matter and a Markdown body. Use letters (a–z), digits, hyphens, and underscores in slugs:
 
 ```yaml
 ---
@@ -30,8 +31,9 @@ published: false
 ---
 ```
 
-Run `bun run preview` to view drafts at [localhost:8000](http://localhost:8000) with the Zenn CLI (requires Node.js 22.12+).  
-Reference images as `/images/blog/<filename>`.
+Run `bun run preview` and open [127.0.0.1:8000](http://127.0.0.1:8000) to preview Japanese articles, including drafts, with the same Zenn Markdown renderer as the site. Refresh to see edits. Reference images as `/images/blog/<filename>`.
+
+If port 8000 is in use, set `PORT` (e.g. `PORT=8001 bun run preview`). The preview server listens only on loopback and never writes to `_site/`. `bun run dev` and `bun run build` exclude drafts.
 
 Set `published: true` when the Japanese post is ready. Write the English version in `articles/en/<slug>.md` with a title, an excerpt, and a Markdown body. It inherits the date and reading time from the Japanese post.
 
@@ -48,6 +50,6 @@ bun test
 bun run build
 ```
 
-Use `bun run format` to apply Biome fixes. The build writes the static site to `_site/`.
+Use `bun run format` to apply Biome fixes. The build renders both languages with [lib/build.ts](lib/build.ts) and replaces `_site/`, including static assets.
 
 After adding a workflow or changing `uses:`, run [`gh actions-lock`](https://github.com/github/gh-actions-lock) and commit `.github/workflows/actions.lock` with the workflow.

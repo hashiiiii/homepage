@@ -1,14 +1,3 @@
----
-pagination:
-  data: blog.localPosts
-  size: 1
-  alias: post
-permalink: "{{ locales[post.lang].root }}blog/{{ post.id }}/"
-layout: layouts/base.liquid
-eleventyComputed:
-  lang: "{{ post.lang }}"
-  title: "{{ post.title }}"
----
 <article class="post-detail">
   <a href="{{ locales[lang].root }}#blog" class="back-link" lang="en">&larr; Blog</a>
   <header>

@@ -1,14 +1,4 @@
----
-layout: layouts/base.liquid
-pagination:
-  data: locales
-  size: 1
-  alias: lang
-permalink: "{{ locales[lang].root }}resume/"
-eleventyComputed:
-  title: "{{ resume[lang].title }}"
----
-{% assign cv = resume[lang] %}
+
 <div class="resume">
   <h1>{{ cv.title }}</h1>
   <section>

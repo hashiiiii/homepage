@@ -2,7 +2,7 @@ import { expect, it } from "bun:test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, join } from "node:path";
-import matter from "gray-matter";
+import matter from "@11ty/gray-matter";
 
 async function missingArticles(directory: string) {
   const names = new Set(new Bun.Glob("*.md").scanSync(directory));

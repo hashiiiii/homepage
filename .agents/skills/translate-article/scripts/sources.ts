@@ -1,6 +1,6 @@
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import matter from "gray-matter";
+import matter from "@11ty/gray-matter";
 import { fetchZennPosts, ZENN_URL } from "../../../../lib/blog";
 
 function zennSlug(url: string) {

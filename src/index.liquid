@@ -1,12 +1,3 @@
----
-layout: layouts/base.liquid
-home: true
-pagination:
-  data: locales
-  size: 1
-  alias: lang
-permalink: "{{ locales[lang].root }}"
----
 {% assign profile = locales[lang] %}
 <div>
   <section>

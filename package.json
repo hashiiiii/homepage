@@ -4,17 +4,17 @@
   "description": "Personal homepage for hashiiiii.com",
   "type": "module",
   "scripts": {
-    "preview": "zenn preview",
-    "dev": "bun run build --serve",
-    "build": "bun run --bun eleventy --config=eleventy.config.ts",
+    "preview": "bun lib/preview.ts",
+    "dev": "bun lib/dev.ts",
+    "build": "bun lib/build.ts",
     "typecheck": "tsc",
     "lint": "biome check .",
     "format": "biome check --write .",
     "test": "bun test"
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.1.8",
-    "gray-matter": "npm:@11ty/gray-matter@^1.0.0",
+    "@11ty/gray-matter": "^3.0.0",
+    "liquidjs": "10.30.0",
     "zenn-content-css": "^0.5.17",
     "zenn-markdown-html": "^0.5.17"
   },
@@ -22,9 +22,7 @@
     "@biomejs/biome": "2.6.9",
     "@types/bun": "1.4.5",
     "cheerio": "1.2.0",
-    "liquidjs": "10.30.0",
-    "typescript": "7.0.2",
-    "zenn-cli": "0.5.18"
+    "typescript": "7.0.2"
   },
   "overrides": {
     "css-what": "8.1.0"

@@ -1,7 +1,7 @@
 {% assign locale = locales[lang] -%}
 {% assign alternate = locales[locale.other] -%}
 {% unless post.hasTranslation == false -%}
-  {% assign alternateUrl = page.url | replace_first: locale.root, alternate.root -%}
+  {% assign alternateUrl = url | replace_first: locale.root, alternate.root -%}
   {% assign alternateUrl = post.originalUrl | default: alternateUrl -%}
 {% endunless -%}
 <!DOCTYPE html>
@@ -11,7 +11,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="{{ post.excerpt | default: title | default: locale.work | escape }}" />
   {% if alternateUrl %}
-  <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url }}" />
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ url }}" />
   <link rel="alternate" hreflang="{{ locale.other }}" href="{{ alternateUrl | escape }}" />
   {% endif %}
   <link rel="icon" href="/public/favicon.ico" />
