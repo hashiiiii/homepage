@@ -11,10 +11,12 @@
   </section>
   <section>
     <h2>{{ cv.educationHeading }}</h2>
-    <div class="timeline-entry">
-      <span class="period">{{ cv.education.period }}</span>
-      <h3>{{ cv.education.degree }}</h3>
-      <p>{{ cv.education.university }}</p>
-    </div>
+    {% for entry in cv.education %}
+      <div class="timeline-entry">
+        <span class="period">{{ entry.period }}</span>
+        <h3>{{ entry.degree }}</h3>
+        <p>{{ entry.university }}</p>
+      </div>
+    {% endfor %}
   </section>
 </div>

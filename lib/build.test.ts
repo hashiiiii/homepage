@@ -31,14 +31,24 @@ it("writes bilingual pages and assets, removing stale output and excluding draft
   const output = (path: string) => Bun.file(join(root, "_site", path));
   expect(await Bun.file(stale).exists()).toBe(false);
   expect(await output("blog/draft/index.html").exists()).toBe(false);
-  for (const prefix of ["", "en/"]) {
+  for (const [lang, prefix] of Object.entries({ ja: "", en: "en/" })) {
     const home = load(await output(`${prefix}index.html`).text());
     expect(home("body").hasClass("home")).toBe(true);
     expect(home("script:not([src])")).toHaveLength(0);
     expect(home('script[src="/public/analytics.js"]')).toHaveLength(1);
     expect(home(`.posts a[href="/${prefix}blog/example/"]`)).toHaveLength(1);
-    expect(await output(`${prefix}resume/index.html`).exists()).toBe(true);
     expect(await output(`${prefix}blog/example/index.html`).exists()).toBe(true);
+
+    const resume = load(await output(`${prefix}resume/index.html`).text());
+    const { educationHeading, education } = await Bun.file(`src/_data/resume/${lang}.json`).json();
+    const entries = resume(`h2:contains("${educationHeading}")`).siblings(".timeline-entry");
+    expect(entries).toHaveLength(education.length);
+    for (const [i, entry] of education.entries()) {
+      const item = entries.eq(i);
+      expect(item.find(".period").text()).toBe(entry.period);
+      expect(item.find("h3").text()).toBe(entry.degree);
+      expect(item.find("p").text()).toBe(entry.university);
+    }
   }
   const article = load(await output("en/blog/example/index.html").text());
   expect(article("title").text()).toBe("Article | hashiiiii");
