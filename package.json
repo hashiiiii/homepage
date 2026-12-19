@@ -13,9 +13,9 @@
     "test": "bun test"
   },
   "dependencies": {
-    "liquidjs": "10.30.0",
-    "zenn-content-css": "^0.5.17",
-    "zenn-markdown-html": "^0.5.17"
+    "liquidjs": "10.31.0",
+    "zenn-content-css": "^0.5.20",
+    "zenn-markdown-html": "^0.5.20"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

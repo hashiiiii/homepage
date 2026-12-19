@@ -5,9 +5,9 @@
     "": {
       "name": "homepage",
       "dependencies": {
-        "liquidjs": "10.30.0",
-        "zenn-content-css": "^0.5.17",
-        "zenn-markdown-html": "^0.5.17",
+        "liquidjs": "10.31.0",
+        "zenn-content-css": "^0.5.20",
+        "zenn-markdown-html": "^0.5.20",
       },
       "devDependencies": {
         "@biomejs/biome": "2.6.9",
@@ -177,7 +177,7 @@
 
     "linkify-it": ["linkify-it@6.1.0", "", { "dependencies": { "uc.micro": "^3.0.0" } }, "sha512-wJ/TwpSDTLepCrQoYWYIExIKg5Zchex2Nn5yk2mFnB+6PtdkHtyLx742md9csRjjOnGkKIS/RrbY7l8D6gT9Vw=="],
 
-    "liquidjs": ["liquidjs@10.30.0", "", { "dependencies": { "commander": "^10.0.0" }, "bin": { "liquid": "bin/liquid.js", "liquidjs": "bin/liquid.js" } }, "sha512-Fw4wA+8CZsJkaeLEIlPE3AoponfjEZhj7FQvYNcAEcg7jNRik7mEMoaco382FBdrYlykVf6w4vClPNctz2OYjg=="],
+    "liquidjs": ["liquidjs@10.31.0", "", { "dependencies": { "commander": "^10.0.0" }, "bin": { "liquid": "bin/liquid.js", "liquidjs": "bin/liquid.js" } }, "sha512-6yfvjC3XjxwKDeT/nrHXNlz2bO62RM+bHtbadf4f3o1nGkCQbBfWKh8rg1WIPfc59Te4BJOpY337GvmfaizeHA=="],
 
     "markdown-it": ["markdown-it@15.0.3", "", { "dependencies": { "argparse": "^3.0.3", "entities": "^8.1.0", "linkify-it": "^6.1.0", "mdurl": "^2.1.0", "punycode.js": "^2.3.1", "uc.micro": "^3.0.0" }, "bin": { "markdown-it": "bin/markdown-it.mjs" } }, "sha512-+Az7Ojz3iRGu8KYMvJ6xVhvrxP3eE+vEtJX75Ow88XBpcQNV/0lGX5ZynIIBftREo4DC2jsveAMDaeltmm8QvQ=="],
 
@@ -277,9 +277,9 @@
 
     "whatwg-mimetype": ["whatwg-mimetype@4.0.0", "", {}, "sha512-QaKxh0eNIi2mE9p2vEdzfagOKHCcj1pJ56EEHGQOVxp8r9/iszLUUV7v89x9O1p/T+NlTM5W7jW6+cz4Fq1YVg=="],
 
-    "zenn-content-css": ["zenn-content-css@0.5.18", "", {}, "sha512-2Q9xdCXQbCs7/vWtDpQDwqHJf84AzzMa/CGS/BePvyfF7If8CWDtJSnUYkSqOAep63EHh0/Uoo1soaal8fjrgQ=="],
+    "zenn-content-css": ["zenn-content-css@0.5.20", "", {}, "sha512-DYee8r/AA2NfcZvOSnGiZ7pXpTER7X74ml2WvKUs5M4jwFFwrjQC0/COw9o+bk4+JfmyVYAmIYiJQEWnGWKziw=="],
 
-    "zenn-markdown-html": ["zenn-markdown-html@0.5.18", "", { "dependencies": { "cheerio": "1.2.0", "markdown-it": "^15.0.3", "markdown-it-anchor": "^10.0.0", "markdown-it-container": "^4.0.0", "markdown-it-footnote": "^4.0.0", "markdown-it-inline-comments": "^1.0.1", "markdown-it-link-attributes": "^4.0.1", "markdown-it-task-lists": "^2.1.1", "sanitize-html": "^2.18.1", "shiki": "^4.4.3" } }, "sha512-0sb73utQLtV/zUM6LV/BIyC4c/DHkKMKDrOK9Txqu/JXDb8ZjcUoG40q+SmJb6dC44b+TWtWjkZ3b851nLSneA=="],
+    "zenn-markdown-html": ["zenn-markdown-html@0.5.20", "", { "dependencies": { "cheerio": "1.2.0", "markdown-it": "^15.0.3", "markdown-it-anchor": "^10.0.0", "markdown-it-container": "^4.0.0", "markdown-it-footnote": "^4.0.0", "markdown-it-inline-comments": "^1.0.1", "markdown-it-link-attributes": "^4.0.1", "markdown-it-task-lists": "^2.1.1", "sanitize-html": "^2.18.1", "shiki": "^4.4.3" } }, "sha512-9bcN7WTaoWL404+xPb5vHT/beatgUbZS5T1UFUUvZRLbev/J/DHtw4m4+S8AZv8pGfGu6yGeaUHdzuS3ZHhKvg=="],
 
     "zwitch": ["zwitch@2.0.4", "", {}, "sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A=="],
 
