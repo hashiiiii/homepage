@@ -30,7 +30,7 @@ jobs:
       - name: Install Vercel CLI
         env:
           # renovate: datasource=npm depName=vercel
-          VERCEL_VERSION: '68.9.0'
+          VERCEL_VERSION: '69.1.0'
         run: bun add --global --ignore-scripts "vercel@$VERCEL_VERSION"
       - name: Deploy to Vercel
         env:
