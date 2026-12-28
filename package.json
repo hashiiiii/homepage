@@ -13,7 +13,7 @@
     "test": "bun test"
   },
   "dependencies": {
-    "liquidjs": "10.31.0",
+    "liquidjs": "10.31.1",
     "zenn-content-css": "^0.5.20",
     "zenn-markdown-html": "^0.5.20"
   },
